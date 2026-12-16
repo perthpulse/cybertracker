@@ -89,7 +89,13 @@ a:hover { color: #fff; }
   text-transform: uppercase; color: var(--amber); letter-spacing: 0.01em;
   text-shadow: 0 0 34px rgba(255, 176, 0, 0.35), 0 0 2px rgba(255, 176, 0, 0.9);
 }
-.title-sub { grid-area: sub; margin: 0; color: var(--dim); max-width: 52ch; }
+.title-meta { grid-area: sub; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.title-sub { margin: 0; color: var(--dim); max-width: 52ch; }
+.credit {
+  margin: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  font-size: 12px; color: var(--dim); padding-left: 12px; border-left: 2px solid var(--amber);
+}
+.credit-name { font: 700 17px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 .threat { grid-area: threat; min-width: 0; }
 .clock { grid-area: clock; min-width: 180px; }
 .fs-btn { grid-area: fs; justify-self: start; display: none; }
