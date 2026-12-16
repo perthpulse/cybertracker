@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:23:48Z",
+ "updated": "2026-12-16T15:34:51Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -5566,6 +5566,132 @@
    "summary": "Ottawa said actors using AI-enabled tools breached the export-permit portal, affecting about 125,000 documents and some 4,600 people and firms, and briefly took other federal sites offline, including a defence recruitment platform.",
    "source": "Al Jazeera",
    "source_url": "https://www.aljazeera.com/news/2026/12/2/canada-reveals-125000-global-affairs-files-were-breached-in-cyberattacks"
+  },
+  {
+   "id": "I266",
+   "date": "2026-12-10",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Meitetsu Kanko Service (travel booking system)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 4.0,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Nagoya-based travel agency said outsiders accessed its travel-booking web system on 10 Dec; up to about 4 million records, including names, birth dates, addresses and passport numbers, may have leaked. It has told regulators and police and is still investigating.",
+   "source": "Meitetsu Kanko Service statement",
+   "source_url": "https://www.mwt.co.jp/press/2026/press_20261215.pdf"
+  },
+  {
+   "id": "I267",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Valor Holdings",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.14,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The supermarket group said attackers breached an outsourced IT-management contractor, stole admin credentials and used them on 8 Dec to enter its cloud environment, leaking 140,536 records on current and former employees, including addresses, birth dates and some bank and pension details.",
+   "source": "Valor Holdings statement",
+   "source_url": "https://valorholdings.co.jp/wp-content/uploads/2026/12/news20261214hd.pdf"
+  },
+  {
+   "id": "I268",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Lacoste (Japan online store)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.027,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Lacoste Japan said a third party broke into its official online store, found on 8 Dec, exposing names, birth dates, addresses, phones and emails of 26,701 shoppers since 2011; partial card numbers for 19,612 and a handful of security codes were also taken.",
+   "source": "Lacoste Japan statement",
+   "source_url": "https://www.lacoste.jp/important-annoucement"
+  },
+  {
+   "id": "I269",
+   "date": "2026-12-14",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Tokyo Metropolitan Government (SusHi Tech Tokyo registrations via eventos)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.037,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Tokyo's government said a breach at bravesoft's 'eventos' ticketing platform exposed names, birth dates, emails, nationality and affiliations of 36,672 people who registered for its SusHi Tech Tokyo 2026 conference.",
+   "source": "Tokyo Metropolitan Government statement",
+   "source_url": "https://www.metro.tokyo.lg.jp/information/press/2026/12/2026121416"
+  },
+  {
+   "id": "I270",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Cross Plus (online store)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": 0.089,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The listed apparel company said attackers exploited a flaw in its online store on 8 Dec and abused password resets to log into customer accounts; data on up to 89,040 people, including addresses, birth dates and card expiry dates, may have leaked.",
+   "source": "Cross Plus statement (TDnet)",
+   "source_url": "https://www.release.tdnet.info/inbs/140120261215597049.pdf"
+  },
+  {
+   "id": "I271",
+   "date": "2026-12-09",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "General Insurance Association of Japan (agent qualification system)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Stolen or exposed credentials",
+   "severity": "Medium",
+   "records_m": 0.021,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The non-life insurance industry body said an intruder used a stolen agent login and a system flaw to reach its shared agent-qualification system, found on 9 Dec, putting up to about 20,900 records from 18 insurers at risk; the system was suspended. No policyholder data is held there.",
+   "source": "General Insurance Association of Japan statement",
+   "source_url": "https://www.sonpo.or.jp/news/release/2026/cbqhip0000000lfp-att/261214_01.pdf"
   }
  ],
  "ransomware_monthly": [
@@ -5666,7 +5792,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "16 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "16 Dec 2026 (late evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
@@ -5674,7 +5800,7 @@
   },
   {
    "label": "Scope",
-   "value": "Confirmed, publicly reported incidents. Notable incidents only before 16 Dec 2026; from 16 Dec 2026 every confirmed incident found is added, including small ones. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
+   "value": "Confirmed, publicly reported incidents. Notable incidents only before 16 Dec 2026; from 16 Dec 2026, incidents are added if they affect at least 10,000 people or records, disrupt a hospital, school, council, utility or government body, involve crypto or funds theft of US$1M or more, hit a well-known organisation, or are state-linked. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
   }
  ]
 }
