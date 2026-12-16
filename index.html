@@ -2,61 +2,136 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03070d">
   <title>2026 Cyber Incident Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>2026 Cyber Incident Tracker</h1>
-      <p class="sub">Notable hacks, breaches and attacks reported in 2026</p>
+  <!-- Boot screen: shown while data.json loads, and for load errors -->
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-mark">CT/26</div>
+      <p class="boot-line" id="boot-line">Establishing uplink to data feed</p>
+      <div class="boot-bar"><span></span></div>
+      <p class="boot-err" id="boot-err" hidden></p>
     </div>
-    <div class="status" id="status"><span class="dot"></span><span id="status-text">Loading data…</span></div>
-  </header>
+  </div>
 
-  <main id="app" hidden>
-    <section class="kpis">
-      <div class="kpi"><div class="kpi-l">Incidents tracked</div><div class="kpi-v" id="k-total">—</div><div class="kpi-s" id="k-range"></div></div>
-      <div class="kpi"><div class="kpi-l">Rated critical</div><div class="kpi-v" id="k-critical">—</div><div class="kpi-s" id="k-critical-s"></div></div>
-      <div class="kpi"><div class="kpi-l">Records exposed</div><div class="kpi-v" id="k-records">—</div><div class="kpi-s">where a count was reported</div></div>
-      <div class="kpi"><div class="kpi-l">Funds stolen</div><div class="kpi-v" id="k-loss">—</div><div class="kpi-s">where an amount was reported</div></div>
-    </section>
+  <div id="app" hidden>
+    <!-- Screen 1: the command view. Fills the window on desktop. -->
+    <main class="command">
+      <header class="masthead">
+        <h1 class="title">Cyber Incident Tracker</h1>
+        <p class="title-sub">Major hacks, breaches and attacks reported worldwide in 2026</p>
 
-    <section class="grid">
-      <div class="card"><h2>Incidents per month</h2><div class="chart" id="c-months"></div></div>
-      <div class="card"><h2>Ransomware claims per month</h2><p class="note">Comparitech monthly roundups</p><div class="chart" id="c-ransom"></div></div>
-      <div class="card"><h2>Incidents by sector</h2><div class="chart" id="c-sector"></div></div>
-      <div class="card"><h2 id="groups-title">Most active ransomware groups</h2><p class="note">Victims claimed, Comparitech</p><div class="chart" id="c-groups"></div></div>
-    </section>
-
-    <section class="card">
-      <div class="table-head">
-        <h2>All incidents</h2>
-        <div class="filters">
-          <input type="search" id="f-search" placeholder="Search victim, actor, summary…">
-          <select id="f-severity"><option value="">All severities</option></select>
-          <select id="f-sector"><option value="">All sectors</option></select>
-          <select id="f-region"><option value="">All regions</option></select>
+        <div class="threat" aria-label="Threat level">
+          <div class="threat-head"><span>Threat level</span><span class="dim">past 7 days</span></div>
+          <div class="threat-scale" id="threat-scale">
+            <span data-l="5">5</span><span data-l="4">4</span><span data-l="3">3</span><span data-l="2">2</span><span data-l="1">1</span>
+          </div>
+          <div class="threat-word" id="threat-word">—</div>
         </div>
-      </div>
-      <p class="note" id="t-count"></p>
-      <div class="table-wrap">
-        <table id="t">
-          <thead><tr>
-            <th data-k="date">Date</th><th data-k="victim">Victim</th><th data-k="country">Country</th>
-            <th data-k="sector">Sector</th><th data-k="attack_type">Attack type</th><th data-k="severity">Severity</th>
-            <th data-k="actor">Responsible</th><th>Summary</th><th>Source</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
 
-    <footer id="meta"></footer>
-  </main>
+        <div class="clock">
+          <div class="clock-row"><span class="clock-k">Perth</span><span class="clock-v" id="clk-perth">--:--:--</span></div>
+          <div class="clock-row"><span class="clock-k">UTC</span><span class="clock-v" id="clk-utc">--:--:--</span></div>
+          <div class="clock-row"><span class="clock-k">Feed updated</span><span class="clock-v small" id="feed-updated">—</span></div>
+        </div>
+
+        <button type="button" class="fs-btn" id="fs-btn" aria-pressed="false">Full screen</button>
+      </header>
+
+      <section class="readouts" aria-label="Totals">
+        <div class="readout"><div class="readout-v" id="k-total">0</div><div class="readout-k">Incidents tracked</div><div class="readout-s" id="k-range"></div></div>
+        <div class="readout crit"><div class="readout-v" id="k-critical">0</div><div class="readout-k">Rated critical</div><div class="readout-s" id="k-critical-s"></div></div>
+        <div class="readout"><div class="readout-v" id="k-records">0</div><div class="readout-k">Records exposed</div><div class="readout-s">where a count was reported</div></div>
+        <div class="readout"><div class="readout-v" id="k-loss">0</div><div class="readout-k">Funds stolen</div><div class="readout-s">US dollars, where an amount was reported</div></div>
+      </section>
+
+      <section class="map-frame frame" aria-label="World map of incidents">
+        <div class="frame-label">
+          <span>Global incident map</span>
+          <span class="map-keys"><span class="key crit">Critical</span><span class="key high">High</span><span class="key med">Medium</span></span>
+        </div>
+        <div class="map" id="map"></div>
+        <div class="map-global" id="map-global"></div>
+        <p class="map-hint dim">Marker size shows how many incidents. Select a marker to filter the case files.</p>
+      </section>
+
+      <aside class="intercepts frame" aria-label="Latest incidents">
+        <div class="frame-label"><span>Latest intercepts</span><span class="dim" id="intercept-count"></span></div>
+        <ol class="intercept-list" id="intercepts"></ol>
+      </aside>
+
+      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    </main>
+
+    <!-- Screen 2: analysis and case files -->
+    <div class="analysis">
+      <section class="charts">
+        <div class="frame">
+          <div class="frame-label"><span>Incidents per month, by severity</span></div>
+          <div class="chart" id="c-months"></div>
+        </div>
+        <div class="frame">
+          <div class="frame-label"><span>Ransomware attacks claimed per month</span><span class="dim">Comparitech</span></div>
+          <div class="chart" id="c-ransom"></div>
+        </div>
+        <div class="frame">
+          <div class="frame-label"><span>Targets by sector</span></div>
+          <div class="chart" id="c-sector"></div>
+        </div>
+        <div class="frame">
+          <div class="frame-label"><span>Most active ransomware groups</span><span class="dim">victims claimed, latest month</span></div>
+          <div class="chart" id="c-groups"></div>
+        </div>
+      </section>
+
+      <section class="frame cases" id="cases" aria-label="All incidents">
+        <div class="frame-label"><span>Case files</span><span class="dim" id="t-count"></span></div>
+        <div class="filters">
+          <label class="sr" for="f-search">Search</label>
+          <input type="search" id="f-search" placeholder="Search target, attacker, briefing">
+          <label class="sr" for="f-severity">Severity</label>
+          <select id="f-severity"><option value="">Any level</option></select>
+          <label class="sr" for="f-sector">Sector</label>
+          <select id="f-sector"><option value="">Any sector</option></select>
+          <label class="sr" for="f-country">Country</label>
+          <select id="f-country"><option value="">Any location</option></select>
+          <button type="button" id="f-clear">Clear filters</button>
+        </div>
+        <div class="table-wrap">
+          <table id="t">
+            <thead><tr>
+              <th data-k="date" scope="col">Date</th>
+              <th data-k="severity" scope="col">Level</th>
+              <th data-k="victim" scope="col">Target</th>
+              <th data-k="country" scope="col">Location</th>
+              <th data-k="attack_type" scope="col">Attack</th>
+              <th data-k="actor" scope="col">Responsible</th>
+              <th scope="col">Briefing</th>
+              <th scope="col">Source</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" class="more" id="t-more" hidden>Show more</button>
+      </section>
+
+      <footer class="foot" id="meta"></footer>
+    </div>
+  </div>
 
   <div class="tooltip" id="tip" hidden></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="app.js"></script>
 </body>
 </html>
