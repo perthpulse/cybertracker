@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Cyber Incident Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>2026 Cyber Incident Tracker</h1>
+      <p class="sub">Notable hacks, breaches and attacks reported in 2026</p>
+    </div>
+    <div class="status" id="status"><span class="dot"></span><span id="status-text">Loading data…</span></div>
+  </header>
+
+  <main id="app" hidden>
+    <section class="kpis">
+      <div class="kpi"><div class="kpi-l">Incidents tracked</div><div class="kpi-v" id="k-total">—</div><div class="kpi-s" id="k-range"></div></div>
+      <div class="kpi"><div class="kpi-l">Rated critical</div><div class="kpi-v" id="k-critical">—</div><div class="kpi-s" id="k-critical-s"></div></div>
+      <div class="kpi"><div class="kpi-l">Records exposed</div><div class="kpi-v" id="k-records">—</div><div class="kpi-s">where a count was reported</div></div>
+      <div class="kpi"><div class="kpi-l">Funds stolen</div><div class="kpi-v" id="k-loss">—</div><div class="kpi-s">where an amount was reported</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h2>Incidents per month</h2><div class="chart" id="c-months"></div></div>
+      <div class="card"><h2>Ransomware claims per month</h2><p class="note">Comparitech monthly roundups</p><div class="chart" id="c-ransom"></div></div>
+      <div class="card"><h2>Incidents by sector</h2><div class="chart" id="c-sector"></div></div>
+      <div class="card"><h2 id="groups-title">Most active ransomware groups</h2><p class="note">Victims claimed, Comparitech</p><div class="chart" id="c-groups"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>All incidents</h2>
+        <div class="filters">
+          <input type="search" id="f-search" placeholder="Search victim, actor, summary…">
+          <select id="f-severity"><option value="">All severities</option></select>
+          <select id="f-sector"><option value="">All sectors</option></select>
+          <select id="f-region"><option value="">All regions</option></select>
+        </div>
+      </div>
+      <p class="note" id="t-count"></p>
+      <div class="table-wrap">
+        <table id="t">
+          <thead><tr>
+            <th data-k="date">Date</th><th data-k="victim">Victim</th><th data-k="country">Country</th>
+            <th data-k="sector">Sector</th><th data-k="attack_type">Attack type</th><th data-k="severity">Severity</th>
+            <th data-k="actor">Responsible</th><th>Summary</th><th>Source</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer id="meta"></footer>
+  </main>
+
+  <div class="tooltip" id="tip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
