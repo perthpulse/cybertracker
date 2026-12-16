@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:39:37Z",
+ "updated": "2026-12-16T21:30:56Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -5734,6 +5734,27 @@
    "summary": "ASX-listed insurer nib confirmed unauthorised access on 8 Dec to a web service nib Travel still runs for World Nomads policies (sold in September), exposing names, dates of birth and emails; no payment, medical or claims data. The service was taken offline and the incident is described as contained.",
    "source": "Cyber Daily",
    "source_url": "https://www.cyberdaily.au/security/14592-nib-confirms-world-nomads-cyber-incident-service-taken-offline"
+  },
+  {
+   "id": "I274",
+   "date": "2026-12-12",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "GMO Internet (Onamae.com Rental Server & ConoHa WING)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "After spotting unauthorised access to web servers on 12 Dec, GMO shut down every server behind its Onamae.com and ConoHa WING shared-hosting services on 13 Dec, taking customer websites, FTP and control panels offline for days; it later said some customers' server data may have been viewed. This is separate from October's Desktop Cloud extortion attack.",
+   "source": "TechnoEdge",
+   "source_url": "https://www.techno-edge.net/article/2026/12/14/6000.html"
   }
  ],
  "ransomware_monthly": [
