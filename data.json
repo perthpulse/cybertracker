@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:34:51Z",
+ "updated": "2026-12-16T18:39:37Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1258,7 +1258,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Test-environment access; nearly 16M accounts potentially affected.",
+   "summary": "Test-environment access; nearly 16M accounts potentially affected. Separately, on 10 Dec the broker disclosed that unauthorised access to the external KARTE web-marketing service exposed up to about 1.57M customer records (age bracket, gender and similar attributes); no illicit trading was found.",
    "source": "CM Alliance Nov 2026",
    "source_url": "https://www.cm-alliance.com/cybersecurity-blog/cyber-attacks-breaches-ransomware-november-2026"
   },
@@ -5692,6 +5692,48 @@
    "summary": "The non-life insurance industry body said an intruder used a stolen agent login and a system flaw to reach its shared agent-qualification system, found on 9 Dec, putting up to about 20,900 records from 18 insurers at risk; the system was suspended. No policyholder data is held there.",
    "source": "General Insurance Association of Japan statement",
    "source_url": "https://www.sonpo.or.jp/news/release/2026/cbqhip0000000lfp-att/261214_01.pdf"
+  },
+  {
+   "id": "I272",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Seibu Holdings (SEIBU PRINCE CLUB loyalty programme)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "High",
+   "records_m": 2.86,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Seibu railway and hotel group said a third party directly queried a lookup function built for its app, exposing personal data of about 2.86 million SEIBU PRINCE CLUB members, including linked PASMO card numbers. PASMO then paused card-to-Android transfers as a precaution.",
+   "source": "TechnoEdge",
+   "source_url": "https://www.techno-edge.net/article/2026/12/08/5930.html"
+  },
+  {
+   "id": "I273",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "nib Group (World Nomads travel insurance web service)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "ASX-listed insurer nib confirmed unauthorised access on 8 Dec to a web service nib Travel still runs for World Nomads policies (sold in September), exposing names, dates of birth and emails; no payment, medical or claims data. The service was taken offline and the incident is described as contained.",
+   "source": "Cyber Daily",
+   "source_url": "https://www.cyberdaily.au/security/14592-nib-confirms-world-nomads-cyber-incident-service-taken-offline"
   }
  ],
  "ransomware_monthly": [
@@ -5792,7 +5834,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "16 Dec 2026 (late evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "17 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
