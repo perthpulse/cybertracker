@@ -40,6 +40,7 @@
           <div class="clock-row"><span class="clock-k">Perth</span><span class="clock-v" id="clk-perth">--:--:--</span></div>
           <div class="clock-row"><span class="clock-k">UTC</span><span class="clock-v" id="clk-utc">--:--:--</span></div>
           <div class="clock-row"><span class="clock-k">Feed updated</span><span class="clock-v small" id="feed-updated">—</span></div>
+          <div class="clock-row"><span class="clock-k">Next check</span><span class="clock-v small" id="next-check">—</span></div>
         </div>
 
         <button type="button" class="fs-btn" id="fs-btn" aria-pressed="false">Full screen</button>
@@ -123,6 +124,20 @@
       </section>
 
       <footer class="foot" id="meta"></footer>
+    </div>
+  </div>
+
+  <!-- Shown when a 15-minute check finds new data -->
+  <div class="alert" id="alert" role="status" aria-live="assertive" hidden>
+    <div class="alert-head">
+      <span class="alert-kicker">Incoming</span>
+      <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss">×</button>
+    </div>
+    <div class="alert-title" id="alert-title"></div>
+    <ul class="alert-list" id="alert-list"></ul>
+    <div class="alert-foot">
+      <span class="dim" id="alert-time"></span>
+      <button type="button" id="alert-show">Show in case files</button>
     </div>
   </div>
 

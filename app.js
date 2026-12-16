@@ -80,12 +80,28 @@ let sortKey = "date", sortAsc = false;
 const PAGE = 40;
 let shown = PAGE;
 
+// live refresh
+const CHECK_MS = 15 * 60 * 1000;
+let lastText = null;          // raw text of the last data.json we drew
+let nextCheckAt = 0;
+let checkFailed = false;
+let NEW_IDS = new Set();      // incidents that appeared in the latest refresh
+let CHANGED_IDS = new Set();  // incidents whose details changed in the latest refresh
+let alertTimer = null;
+const BASE_TITLE = document.title;
+
 // ---------- clocks ----------
 function tickClocks() {
   const now = new Date();
   const opts = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
   $("clk-perth").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "Australia/Perth" });
   $("clk-utc").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "UTC" });
+  const nc = $("next-check");
+  if (nextCheckAt) {
+    const s = Math.max(0, Math.round((nextCheckAt - Date.now()) / 1000));
+    nc.textContent = `${checkFailed ? "retry " : ""}${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    nc.classList.toggle("failed", checkFailed);
+  }
 }
 
 // ---------- threat level ----------
@@ -102,25 +118,39 @@ function renderThreat(rows) {
 }
 
 // ---------- readouts (count up once on load) ----------
-function countUp(node, target, fmt, delay = 0) {
+function countUp(node, target, fmt, delay = 0, from = 0) {
   if (REDUCED) { node.textContent = fmt(target); return; }
   const dur = 1400, t0 = performance.now() + delay;
   const step = (t) => {
     const p = Math.min(1, Math.max(0, (t - t0) / dur));
-    node.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+    node.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
-function renderReadouts(rows) {
-  const crit = rows.filter((r) => r.severity === "Critical").length;
-  const records = rows.reduce((s, r) => s + (r.records_m || 0), 0);
-  const loss = rows.reduce((s, r) => s + (r.loss_usd_m || 0), 0);
+function totals(rows) {
+  return {
+    total: rows.length,
+    crit: rows.filter((r) => r.severity === "Critical").length,
+    records: rows.reduce((s, r) => s + (r.records_m || 0), 0),
+    loss: rows.reduce((s, r) => s + (r.loss_usd_m || 0), 0),
+  };
+}
+function renderReadouts(rows, prev) {
+  const now = totals(rows);
+  const from = prev || { total: 0, crit: 0, records: 0, loss: 0 };
+  const crit = now.crit;
   const last = rows.map((r) => r.date).sort().at(-1);
-  countUp($("k-total"), rows.length, (v) => Math.round(v), 200);
-  countUp($("k-critical"), crit, (v) => Math.round(v), 350);
-  countUp($("k-records"), records, (v) => fmtMillions(v), 500);
-  countUp($("k-loss"), loss, (v) => "$" + fmtMillions(v), 650);
+  const delay = prev ? 0 : 1;
+  countUp($("k-total"), now.total, (v) => Math.round(v), 200 * delay, from.total);
+  countUp($("k-critical"), now.crit, (v) => Math.round(v), 350 * delay, from.crit);
+  countUp($("k-records"), now.records, (v) => fmtMillions(v), 500 * delay, from.records);
+  countUp($("k-loss"), now.loss, (v) => "$" + fmtMillions(v), 650 * delay, from.loss);
+  if (prev) {
+    [["k-total", "total"], ["k-critical", "crit"], ["k-records", "records"], ["k-loss", "loss"]].forEach(([id, k]) => {
+      if (Math.abs(now[k] - prev[k]) > 1e-9) flash($(id).closest(".readout"));
+    });
+  }
   $("k-range").textContent = `1 Jan – ${dateLabel(last)} 2026`;
   $("k-critical-s").textContent = `${Math.round((crit / rows.length) * 100)}% of all incidents`;
   $("k-loss").title = "US dollars";
@@ -203,6 +233,11 @@ function renderMap() {
       tabindex: "0", role: "button",
       "aria-label": `${g.country}: ${g.list.length} incident${g.list.length > 1 ? "s" : ""}. Show in case files.`,
     });
+    const fresh = g.list.filter((x) => NEW_IDS.has(x.id) || CHANGED_IDS.has(x.id));
+    if (fresh.length) {
+      pin.classList.add("fresh");
+      if (!REDUCED) pin.appendChild(svgEl("circle", { class: "alert-ring", r: r + 2 }));
+    }
     if (g.recent && !REDUCED) pin.appendChild(svgEl("circle", { class: "ring", r }));
     pin.appendChild(svgEl("circle", { class: "core", r }));
     if (g.list.length > 1 && r >= 9) {
@@ -215,6 +250,7 @@ function renderMap() {
       `${g.list.length} incident${g.list.length > 1 ? "s" : ""}: ` + counts.map(([s, n]) => `${n} ${s.toLowerCase()}`).join(", "),
       `Latest: ${g.list[0].victim} (${dateLabel(g.list[0].date, g.list[0].approx_date)})`,
     ];
+    if (fresh.length) lines.push(`New or updated in the last refresh: ${fresh.map((x) => x.victim).join(", ")}`);
     pin.addEventListener("mousemove", (e) => showTip(e, tipLines(g.country, lines)));
     pin.addEventListener("mouseleave", hideTip);
     pin.addEventListener("focus", (e) => showTip(e, tipLines(g.country, lines)));
@@ -258,14 +294,20 @@ function renderIntercepts(rows) {
   latest.forEach((r) => {
     const li = el("li", { class: "intercept" });
     const top = el("div", { class: "intercept-top" });
-    top.appendChild(el("span", { class: "lvl " + r.severity }, r.severity));
+    const tagged = freshTag(r);
+    const left = el("span");
+    if (tagged) { li.classList.add("fresh"); left.appendChild(tagged); }
+    left.appendChild(el("span", { class: "lvl " + r.severity }, r.severity));
+    top.appendChild(left);
     top.appendChild(el("span", {}, `${dateLabel(r.date, r.approx_date)} · ${r.country}`));
     li.appendChild(top);
     li.appendChild(el("div", { class: "intercept-victim" }, r.victim));
     li.appendChild(el("p", { class: "intercept-sum" }, r.summary));
     list.appendChild(li);
   });
-  $("intercept-count").textContent = `newest ${latest.length}`;
+  const nNew = rows.filter((r) => NEW_IDS.has(r.id)).length;
+  $("intercept-count").textContent = nNew ? `${nNew} new · newest ${latest.length}` : `newest ${latest.length}`;
+  $("intercept-count").classList.toggle("hot", nNew > 0);
 
   const track = $("ticker");
   track.textContent = "";
@@ -273,6 +315,8 @@ function renderIntercepts(rows) {
   for (let pass = 0; pass < 2; pass++) {
     items.forEach((r) => {
       const s = el("span", { class: "ticker-item" });
+      const tg = freshTag(r);
+      if (tg) s.appendChild(tg);
       s.appendChild(el("span", { class: "lvl " + r.severity }, r.severity));
       s.appendChild(el("b", {}, r.victim));
       s.appendChild(document.createTextNode(` · ${r.attack_type.toLowerCase()} · ${r.country}`));
@@ -395,7 +439,28 @@ function renderCharts() {
 // ---------- case files ----------
 function fillSelect(id, values) {
   const s = $(id);
+  const keep = s.value;
+  while (s.options.length > 1) s.remove(1);
   values.forEach((v) => s.appendChild(el("option", { value: v }, v)));
+  s.value = values.includes(keep) ? keep : "";
+}
+function fillSelects() {
+  fillSelect("f-severity", ["Critical", "High", "Medium"]);
+  fillSelect("f-sector", [...new Set(DATA.incidents.map((r) => r.sector))].sort());
+  fillSelect("f-country", [...new Set(DATA.incidents.map((r) => r.country))].sort());
+}
+
+// "New" / "Updated" tag for incidents from the latest refresh
+function freshTag(r) {
+  if (NEW_IDS.has(r.id)) return el("span", { class: "tag-new" }, "New");
+  if (CHANGED_IDS.has(r.id)) return el("span", { class: "tag-new upd" }, "Updated");
+  return null;
+}
+function flash(node) {
+  if (!node || REDUCED) return;
+  node.classList.remove("flash");
+  void node.offsetWidth;
+  node.classList.add("flash");
 }
 function filtered() {
   const q = $("f-search").value.trim().toLowerCase();
@@ -415,11 +480,16 @@ function renderTable() {
   tb.textContent = "";
   rows.slice(0, shown).forEach((r) => {
     const tr = el("tr", { class: r.severity });
+    const tg = freshTag(r);
+    if (tg) tr.classList.add("fresh");
     tr.appendChild(el("td", { class: "nowrap" }, dateLabel(r.date, r.approx_date)));
     const sev = el("td", { class: "nowrap" });
     sev.appendChild(el("span", { class: "lvl " + r.severity }, r.severity));
     tr.appendChild(sev);
-    tr.appendChild(el("td", { class: "target" }, r.victim));
+    const tgt = el("td", { class: "target" });
+    if (tg) tgt.appendChild(tg);
+    tgt.appendChild(document.createTextNode(r.victim));
+    tr.appendChild(tgt);
     tr.appendChild(el("td", { class: "nowrap", "data-l": "Location" }, r.country));
     tr.appendChild(el("td", { "data-l": "Attack" }, r.attack_type));
     tr.appendChild(el("td", { "data-l": "Responsible" }, r.actor));
@@ -483,16 +553,127 @@ function bootError(msg) {
   e.textContent = msg + " Check your connection, then reload the page.";
 }
 
+async function fetchData() {
+  const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error(`Couldn't load data.json from GitHub (HTTP ${res.status}).`);
+  const text = await res.text();
+  const d = JSON.parse(text);
+  if (!Array.isArray(d.incidents)) throw new Error("data.json isn't in the expected layout: incidents should be a list.");
+  d.ransomware_monthly = d.ransomware_monthly || [];
+  d.ransomware_groups = d.ransomware_groups || [];
+  return { text, d };
+}
+
+function feedUpdatedLabel() {
+  return new Date(DATA.updated).toLocaleString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
+// ---------- live refresh ----------
+function scheduleCheck(ms = CHECK_MS) {
+  nextCheckAt = Date.now() + ms;
+}
+
+async function checkForUpdates() {
+  scheduleCheck();
+  let got;
+  try {
+    got = await fetchData();
+    checkFailed = false;
+  } catch (e) {
+    checkFailed = true;  // keep showing the data we have; try again next time
+    return;
+  }
+  if (got.text === lastText) return;  // nothing changed: leave the page alone
+
+  const old = DATA;
+  const oldById = new Map(old.incidents.map((r) => [r.id, JSON.stringify(r)]));
+  NEW_IDS = new Set(got.d.incidents.filter((r) => !oldById.has(r.id)).map((r) => r.id));
+  CHANGED_IDS = new Set(got.d.incidents.filter((r) => oldById.has(r.id) && oldById.get(r.id) !== JSON.stringify(r)).map((r) => r.id));
+  const ransomChanged = JSON.stringify([old.ransomware_monthly, old.ransomware_groups]) !== JSON.stringify([got.d.ransomware_monthly, got.d.ransomware_groups]);
+  const prevTotals = totals(old.incidents);
+
+  lastText = got.text;
+  DATA = got.d;
+  drawAll(prevTotals);
+  $("feed-updated").textContent = feedUpdatedLabel();
+  flash($("feed-updated").closest(".clock-row"));
+  if (NEW_IDS.size || CHANGED_IDS.size || ransomChanged) showAlert(ransomChanged);
+}
+
+function drawAll(prevTotals) {
+  fillSelects();
+  renderThreat(DATA.incidents);
+  renderIntercepts(DATA.incidents);
+  renderTable();
+  renderMeta();
+  renderMap();
+  renderCharts();
+  renderReadouts(DATA.incidents, prevTotals);
+}
+
+function showAlert(ransomChanged) {
+  const box = $("alert");
+  const newRows = DATA.incidents.filter((r) => NEW_IDS.has(r.id)).sort((a, b) => SEV_ORDER[a.severity] - SEV_ORDER[b.severity] || byNewest(a, b));
+  const n = newRows.length, u = CHANGED_IDS.size;
+  const parts = [];
+  if (n) parts.push(`${n} new incident${n > 1 ? "s" : ""}`);
+  if (u) parts.push(`${u} updated`);
+  if (ransomChanged) parts.push("new ransomware figures");
+  $("alert-title").textContent = parts.join(" · ");
+  $("alert-time").textContent = `Feed updated ${feedUpdatedLabel()} Perth time`;
+  const list = $("alert-list");
+  list.textContent = "";
+  newRows.slice(0, 4).forEach((r) => {
+    const li = el("li");
+    li.appendChild(el("span", { class: "lvl " + r.severity }, r.severity));
+    li.appendChild(el("b", {}, r.victim));
+    li.appendChild(document.createTextNode(` · ${r.country}`));
+    list.appendChild(li);
+  });
+  if (n > 4) list.appendChild(el("li", { class: "dim" }, `and ${n - 4} more`));
+  $("alert-show").hidden = !(n || u);
+  box.hidden = false;
+  box.classList.remove("leaving");
+  flash(box);
+  document.title = n ? `(${n} new) ${BASE_TITLE}` : `(updated) ${BASE_TITLE}`;
+  clearTimeout(alertTimer);
+  alertTimer = setTimeout(() => { if (!document.hidden) hideAlert(); }, 3 * 60 * 1000);
+}
+
+function hideAlert() {
+  clearTimeout(alertTimer);
+  document.title = BASE_TITLE;
+  const box = $("alert");
+  if (box.hidden) return;
+  if (REDUCED) { box.hidden = true; return; }
+  box.classList.add("leaving");
+  setTimeout(() => { box.hidden = true; box.classList.remove("leaving"); }, 400);
+}
+
+function setupRefresh() {
+  scheduleCheck();
+  setInterval(() => { if (Date.now() >= nextCheckAt) checkForUpdates(); }, 5000);
+  // Background tabs run timers slowly; check straight away when the tab comes back if a check is due.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() >= nextCheckAt) checkForUpdates();
+  });
+  $("alert-close").addEventListener("click", hideAlert);
+  $("alert-show").addEventListener("click", () => {
+    ["f-search", "f-severity", "f-sector", "f-country"].forEach((id) => ($(id).value = ""));
+    sortKey = "date"; sortAsc = false; shown = PAGE;
+    renderTable();
+    renderMap();
+    hideAlert();
+    $("cases").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  });
+}
+
 async function load() {
   const landPromise = loadLand();
   try {
-    const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error(`Couldn't load data.json from GitHub (HTTP ${res.status}).`);
-    const d = await res.json();
-    if (!Array.isArray(d.incidents)) throw new Error("data.json isn't in the expected layout: incidents should be a list.");
-    d.ransomware_monthly = d.ransomware_monthly || [];
-    d.ransomware_groups = d.ransomware_groups || [];
-    DATA = d;
+    const got = await fetchData();
+    DATA = got.d;
+    lastText = got.text;
   } catch (e) {
     bootError(e instanceof SyntaxError ? "data.json on GitHub isn't valid JSON." : e.message.startsWith("Couldn't") || e.message.startsWith("data.json") ? e.message : "Couldn't reach GitHub to load data.json.");
     return;
@@ -501,15 +682,12 @@ async function load() {
   await landPromise;
 
   $("app").hidden = false;
-  const upd = new Date(DATA.updated);
-  $("feed-updated").textContent = upd.toLocaleString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+  $("feed-updated").textContent = feedUpdatedLabel();
+  setupRefresh();
   tickClocks();
   setInterval(tickClocks, 1000);
   setupFullscreen();
-
-  fillSelect("f-severity", ["Critical", "High", "Medium"]);
-  fillSelect("f-sector", [...new Set(DATA.incidents.map((r) => r.sector))].sort());
-  fillSelect("f-country", [...new Set(DATA.incidents.map((r) => r.country))].sort());
+  fillSelects();
 
   renderThreat(DATA.incidents);
   renderIntercepts(DATA.incidents);
