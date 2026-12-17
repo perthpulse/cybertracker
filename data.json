@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:30:56Z",
+ "updated": "2026-12-17T00:30:41Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -5755,6 +5755,90 @@
    "summary": "After spotting unauthorised access to web servers on 12 Dec, GMO shut down every server behind its Onamae.com and ConoHa WING shared-hosting services on 13 Dec, taking customer websites, FTP and control panels offline for days; it later said some customers' server data may have been viewed. This is separate from October's Desktop Cloud extortion attack.",
    "source": "TechnoEdge",
    "source_url": "https://www.techno-edge.net/article/2026/12/14/6000.html"
+  },
+  {
+   "id": "I275",
+   "date": "2026-12-05",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Soongsil University",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.032,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "An outside attack on the Seoul university's cloud provider leaked details of 31,718 students and staff from its lab-safety and academic-advising systems; the university confirmed it on 11 Dec. Local press link the timing to NHN Cloud's Gwangju-region breach notice, which the university has not confirmed.",
+   "source": "Money Today Broadcast (MTN)",
+   "source_url": "https://news.mtn.co.kr/article/2026121114114336571"
+  },
+  {
+   "id": "I276",
+   "date": "2026-12-06",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "SOOP (formerly AfreecaTV)",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "SQL injection through the partner-management system of the streaming platform's online shop reached an internal database, exposing member IDs, nicknames, order and points history and external-service access tokens; SOOP revoked the tokens and is notifying affected members.",
+   "source": "Money Today Broadcast (MTN)",
+   "source_url": "https://news.mtn.co.kr/article/2026120912222223121"
+  },
+  {
+   "id": "I277",
+   "date": "2026-11-24",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "James Cook University",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unauthorised activity across the university's Australian and Singapore systems was detected on 24 Nov; it isolated systems and is treating access to Singapore-held personal data, including passport and NRIC/FIN numbers, as a data breach.",
+   "source": "Insurance Business Australia",
+   "source_url": "https://www.insurancebusinessmag.com/au/news/cyber/attorneygenerals-bunnings-and-james-cook-university-breached-600745.aspx"
+  },
+  {
+   "id": "I278",
+   "date": "2026-12-14",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Golf Do Co., Ltd. (Golf Do! Online Shop)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": 0.02975,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A flaw in the online shop's inquiry form was exploited, leaking names, addresses, phone numbers and emails of 29,750 people who had contacted the listed golf retailer; it says passwords and card data were not involved.",
+   "source": "Golf Do statement",
+   "source_url": "https://www.release.tdnet.info/inbs/140120261215597326.pdf"
   }
  ],
  "ransomware_monthly": [
@@ -5855,7 +5939,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "17 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "17 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
