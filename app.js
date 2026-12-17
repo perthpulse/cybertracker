@@ -106,15 +106,29 @@ function tickClocks() {
 
 // ---------- threat level ----------
 function renderThreat(rows) {
+  // Driven by how serious the past week's incidents were, not how many were logged.
+  // Medium incidents never raise the level; they only count toward "Guarded".
   const recent = rows.filter((r) => !r.approx_date && daysAgo(r.date) <= 7);
-  const score = recent.reduce((s, r) => s + ({ Critical: 3, High: 2, Medium: 1 }[r.severity] || 0), 0);
-  const levels = [[40, 1, "Severe"], [25, 2, "High"], [12, 3, "Elevated"], [5, 4, "Guarded"], [0, 5, "Low"]];
-  const [, level, word] = levels.find(([min]) => score >= min);
+  const crit = recent.filter((r) => r.severity === "Critical");
+  const high = recent.filter((r) => r.severity === "High").length;
+  const physical = crit.some((r) => ["Destructive / wiper", "Infrastructure (OT) tampering"].includes(r.attack_type));
+  const C = crit.length;
+  let level, word;
+  if (C >= 4 || (C >= 1 && physical)) { level = 1; word = "Severe"; }
+  else if (C >= 2 || (C === 1 && high >= 10)) { level = 2; word = "High"; }
+  else if (C === 1 || high >= 5) { level = 3; word = "Elevated"; }
+  else if (high >= 1 || recent.length) { level = 4; word = "Guarded"; }
+  else { level = 5; word = "Low"; }
+
   document.querySelectorAll("#threat-scale span").forEach((s) => s.classList.toggle("on", Number(s.dataset.l) === level));
   const w = $("threat-word");
   w.textContent = `Level ${level} · ${word}`;
   w.style.color = level <= 2 ? "var(--alarm)" : level === 3 ? "var(--amber)" : "var(--ice)";
-  w.title = `${recent.length} incidents in the past 7 days (score ${score})`;
+  let why = $("threat-why");
+  if (!why) { why = el("div", { class: "threat-why", id: "threat-why" }); w.after(why); }
+  why.textContent = `${C} critical, ${high} high in the past 7 days` + (physical ? " · incl. physical-impact attack" : "");
+  w.title = "Severe: 4+ critical, or a critical attack with physical impact (wiper or industrial control tampering). " +
+    "High: 2+ critical, or 1 critical and 10+ high. Elevated: 1 critical or 5+ high. Guarded: any other incidents. Low: none.";
 }
 
 // ---------- readouts (count up once on load) ----------
