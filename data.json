@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:30:41Z",
+ "updated": "2026-12-17T08:37:02Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1839,14 +1839,14 @@
    "region": "Asia-Pacific",
    "sector": "Finance & crypto",
    "attack_type": "Data theft / breach",
-   "vector": "Undisclosed",
+   "vector": "Software vulnerability",
    "severity": "High",
    "records_m": 5.7,
    "loss_usd_m": null,
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Malware planted on a server exposed data of 5.7M wallet users and 360k merchants.",
+   "summary": "Attackers exploited a software flaw to gain admin rights and plant malware on a server on 5 Dec, exposing data of 5.7M current and former wallet users and 360k merchants; logins, payment passwords and card data were not taken.",
    "source": "The Korea Times",
    "source_url": "https://koreatimes.co.kr/southkorea/law-crime/20261208/personal-info-of-some-57-mil-digital-wallet-service-users-breached-in-cyberattack"
   },
@@ -5839,6 +5839,27 @@
    "summary": "A flaw in the online shop's inquiry form was exploited, leaking names, addresses, phone numbers and emails of 29,750 people who had contacted the listed golf retailer; it says passwords and card data were not involved.",
    "source": "Golf Do statement",
    "source_url": "https://www.release.tdnet.info/inbs/140120261215597326.pdf"
+  },
+  {
+   "id": "I279",
+   "date": "2026-11-25",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "Korea Post (mobile Internet Post Office)",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.113855,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Attackers using overseas IP addresses abused the mobile post office's delivery-location change service from 17 to 24 Nov, taking names, addresses and phone numbers of 113,855 registered-mail recipients; Korea Post suspended the service, blocked overseas access and called in police.",
+   "source": "Weekly Kyunghyang",
+   "source_url": "https://weekly.khan.co.kr/article/202612160600031"
   }
  ],
  "ransomware_monthly": [
@@ -5939,7 +5960,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "17 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "17 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
