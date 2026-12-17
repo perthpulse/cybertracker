@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:34:04Z",
+ "updated": "2026-12-17T15:30:10Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -6007,6 +6007,27 @@
    "summary": "A contractor running the points-exchange service for medical portal m3.com was breached, affecting about 61,650 Point Club members.",
    "source": "ScanNetSecurity",
    "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
+  },
+  {
+   "id": "I287",
+   "date": "2026-12-15",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "eClass (Hong Kong school intranet platform)",
+   "country": "Hong Kong",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Hong Kong's dominant cloud school intranet suspended its services on 15 Dec after a cyberattack involving data from about 50 schools; schools across the city fell back on paper, education officials told the operator to fix security gaps, and HKCERT warned parents of targeted phishing.",
+   "source": "South China Morning Post",
+   "source_url": "https://scmp.com/news/hong-kong/education/article/3378098/hong-kong-school-intranet-city-electronic-recycling-system-hit-new-cyberattacks"
   }
  ],
  "ransomware_monthly": [
@@ -6107,7 +6128,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "17 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "17 Dec 2026 (late evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
