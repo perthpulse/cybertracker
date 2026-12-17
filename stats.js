@@ -13,7 +13,7 @@
   const GOATCOUNTER_CODE = "";
 
   const API = "https://abacus.jasoncameron.dev";
-  const NS = "perthpulse-cybertracker";
+  const NS = "perthpulse-cyber-tracker"; // counter namespace on Abacus
   const REFRESH_MS = 15 * 60 * 1000;
 
   const box = document.getElementById("stats");
