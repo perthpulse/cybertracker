@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:34:21Z",
+ "updated": "2026-12-17T12:34:04Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -5965,6 +5965,48 @@
    "summary": "Attackers hijacked two Redis engineers' GitHub accounts and pushed secret-dumping workflows to nine repositories, apparently aiming at the Linux package-signing key.",
    "source": "The Hacker News",
    "source_url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+  },
+  {
+   "id": "I285",
+   "date": "2026-11-12",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "Arara Co., Ltd. (Arara Message email delivery service)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Critical",
+   "records_m": 81.3,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Intrusion into the Arara Message bulk-email platform leaked about 81.3M email addresses belonging to hundreds of client companies and local governments, including SEGA; the service was suspended. A December follow-up report traced the entry point to an SQL injection flaw on the server.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/11/12/56759.html"
+  },
+  {
+   "id": "I286",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "M3, Inc. (m3.com Point Club points-exchange service)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Healthcare",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.06165,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A contractor running the points-exchange service for medical portal m3.com was breached, affecting about 61,650 Point Club members.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html"
   }
  ],
  "ransomware_monthly": [
