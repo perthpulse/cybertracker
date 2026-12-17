@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:30:10Z",
+ "updated": "2026-12-17T18:29:25Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2854,7 +2854,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Cyberattack knocked out phones, computers and networks for the Nebraska city and county; 911 kept running but police booking went manual and several county offices closed, with recovery expected to take days or weeks.",
+   "summary": "Cyberattack knocked out phones, computers and networks for the Nebraska city and county; 911 kept running but police booking went manual and several county offices closed. Officials have called it a criminal attack, the FBI and Nebraska State Patrol are investigating, and recovery could take weeks.",
    "source": "WOWT",
    "source_url": "https://www.wowt.com/2026/12/15/officials-confirm-omaha-douglas-county-system-outage-caused-by-cyberattack/"
   },
@@ -6028,6 +6028,27 @@
    "summary": "Hong Kong's dominant cloud school intranet suspended its services on 15 Dec after a cyberattack involving data from about 50 schools; schools across the city fell back on paper, education officials told the operator to fix security gaps, and HKCERT warned parents of targeted phishing.",
    "source": "South China Morning Post",
    "source_url": "https://scmp.com/news/hong-kong/education/article/3378098/hong-kong-school-intranet-city-electronic-recycling-system-hit-new-cyberattacks"
+  },
+  {
+   "id": "I288",
+   "date": "2026-11-28",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "CBT Solutions (exam application and testing system)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "High",
+   "records_m": 1.21,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unauthorised requests to the Japanese test provider's online exam application system on 28 Nov changed login IDs and passwords of examinees, and intruders viewed My Page details for about 530,000 News Current Affairs Ability Test accounts; another ~680,000 accounts across other certification exams had only credentials altered. The system was taken offline, patched and restored, and affected users are being told to reset passwords.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
   }
  ],
  "ransomware_monthly": [
@@ -6128,7 +6149,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "17 Dec 2026 (late evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "18 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
