@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:37:02Z",
+ "updated": "2026-12-17T09:34:21Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1699,8 +1699,8 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "AI-assisted attacks from 4 Dec hit unemployment portals, health marketplaces and payment systems in more than two dozen states; Maryland declared an emergency, SSA cut state links on 12 Dec, and Connecticut and Mississippi took jobless systems offline on 14 Dec.",
-   "source": "Stateline; WFSB; WLOX",
+   "summary": "AI-assisted attacks from 4 Dec hit unemployment portals, health marketplaces and payment systems in more than two dozen states; Maryland declared an emergency, SSA cut state links on 12 Dec, and Connecticut and Mississippi took jobless systems offline on 14 Dec; on 16 Dec the governors of Missouri and Virginia announced cyber measures after attacks on their unemployment systems.",
+   "source": "Stateline; WFSB; WLOX; SecurityWeek",
    "source_url": "https://stateline.org/2026/12/14/cyberattacks-hit-more-states-disrupting-key-services/"
   },
   {
@@ -5860,6 +5860,111 @@
    "summary": "Attackers using overseas IP addresses abused the mobile post office's delivery-location change service from 17 to 24 Nov, taking names, addresses and phone numbers of 113,855 registered-mail recipients; Korea Post suspended the service, blocked overseas access and called in police.",
    "source": "Weekly Kyunghyang",
    "source_url": "https://weekly.khan.co.kr/article/202612160600031"
+  },
+  {
+   "id": "I280",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "OMEGA (Swatch Group)",
+   "country": "Switzerland",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Swiss luxury watchmaker disclosed that attackers abused a flaw in a third-party component to reach customer personal data; the number of customers affected was not given.",
+   "source": "BleepingComputer",
+   "source_url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/"
+  },
+  {
+   "id": "I281",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Hostelworld",
+   "country": "Ireland",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The listed hostel-booking platform said attackers exploited a vulnerability in its IT systems and accessed guest booking records including contact details; scale not disclosed.",
+   "source": "BleepingComputer",
+   "source_url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/"
+  },
+  {
+   "id": "I282",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "US Department of Justice (emergency communications system)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Critical",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown (AI-powered attack)",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "DOJ confirmed hackers compromised its emergency communications system in an AI-driven attack exploiting the NemesIIS IIS flaw, part of the wider wave on US agencies; sensitive data was reportedly stolen.",
+   "source": "BleepingComputer",
+   "source_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+  },
+  {
+   "id": "I283",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Israeli company with military ties (unnamed)",
+   "country": "Israel",
+   "region": "Middle East",
+   "sector": "Defence",
+   "attack_type": "Destructive / wiper",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Iran-aligned hackers",
+   "actor_category": "State-linked",
+   "state_nexus": "Iran",
+   "summary": "An Iran-aligned group deployed a new Rust-based UEFI wiper dubbed RandReaper against an Israeli defence-linked firm in an attempt to render its systems unbootable.",
+   "source": "The Record",
+   "source_url": "https://therecord.media/hackers-target-israeli-company-with-military-ties-iran"
+  },
+  {
+   "id": "I284",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Redis (open-source repositories)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Technology",
+   "attack_type": "Supply chain compromise",
+   "vector": "Stolen or exposed credentials",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Attackers hijacked two Redis engineers' GitHub accounts and pushed secret-dumping workflows to nine repositories, apparently aiming at the Linux package-signing key.",
+   "source": "The Hacker News",
+   "source_url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
   }
  ],
  "ransomware_monthly": [
@@ -5960,7 +6065,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "17 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "17 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
