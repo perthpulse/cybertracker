@@ -201,24 +201,29 @@ function groupByCountry(rows) {
   });
 }
 
-function renderMap() {
-  const box = $("map");
-  box.textContent = "";
-  const W = box.clientWidth, H = box.clientHeight;
-  if (!W || !H || typeof d3 === "undefined" || !d3.geoNaturalEarth1) return;
+// ---------- map ----------
+// The map is drawn for the current zoom view (VIEW). While a zoom or drag is in progress the
+// already-drawn layer is simply scaled/moved; once it settles, the land dots and grid are redrawn
+// crisply for the new view. Markers stay the same size on screen, so clusters spread apart.
+const MAX_ZOOM = 8;
+let VIEW = { k: 1, x: 0, y: 0 };
+let MAP = null;
+let redrawTimer = null;
 
-  const sphere = { type: "Sphere" };
-  const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], sphere);
+function viewProjection(v) {
+  const [tx, ty] = MAP.proj0.translate();
+  return d3.geoNaturalEarth1().scale(MAP.proj0.scale() * v.k).translate([tx * v.k + v.x, ty * v.k + v.y]);
+}
+
+function drawBase() {
+  if (!MAP) return;
+  const { W, H } = MAP;
+  const proj = viewProjection(VIEW);
   const path = d3.geoPath(proj);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "World map with incident markers" });
-
-  // graticule
-  const grat = svgEl("path", { class: "grat", d: path(d3.geoGraticule10()) });
-  svg.appendChild(grat);
-  svg.appendChild(svgEl("path", { class: "grat", d: path(sphere), style: "stroke: var(--grid-hi)" }));
-
-  // dot-matrix land: rasterise land offscreen, then sample on a pixel grid
+  MAP.grat.setAttribute("d", path(d3.geoGraticule10()));
+  MAP.sphere.setAttribute("d", path({ type: "Sphere" }));
   if (LAND) {
+    // dot-matrix land: rasterise land offscreen, then sample on a fixed screen-pixel grid
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const ctx = c.getContext("2d", { willReadFrequently: true });
@@ -229,16 +234,179 @@ function renderMap() {
     const px = ctx.getImageData(0, 0, W, H).data;
     const gap = Math.max(5, Math.round(W / 150));
     const rr = Math.max(1, gap * 0.28);
+    // keep the grid locked to the map as it pans, so dots don't shimmer
+    const ox = (((VIEW.x % gap) + gap) % gap), oy = (((VIEW.y % gap) + gap) % gap);
     let d = "";
-    for (let y = gap / 2; y < H; y += gap) {
-      for (let x = gap / 2; x < W; x += gap) {
+    for (let y = oy + gap / 2; y < H; y += gap) {
+      for (let x = ox + gap / 2; x < W; x += gap) {
         if (px[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 128) {
           d += `M${(x - rr).toFixed(1)} ${y.toFixed(1)}a${rr} ${rr} 0 1 0 ${2 * rr} 0a${rr} ${rr} 0 1 0 ${-2 * rr} 0`;
         }
       }
     }
-    svg.appendChild(svgEl("path", { class: "land", d }));
+    MAP.land.setAttribute("d", d);
   }
+  MAP.drawn = { ...VIEW };
+  MAP.layer.removeAttribute("transform");
+}
+
+function clampView() {
+  const { W, H } = MAP;
+  VIEW.k = Math.min(MAX_ZOOM, Math.max(1, VIEW.k));
+  VIEW.x = Math.min(0, Math.max(W - W * VIEW.k, VIEW.x));
+  VIEW.y = Math.min(0, Math.max(H - H * VIEW.k, VIEW.y));
+}
+
+function applyView(redraw = "later") {
+  if (!MAP) return;
+  const { k, x, y } = VIEW, d = MAP.drawn;
+  const r = k / d.k;
+  MAP.layer.setAttribute("transform", `translate(${(x - r * d.x).toFixed(2)},${(y - r * d.y).toFixed(2)}) scale(${r.toFixed(4)})`);
+  MAP.pins.forEach((p) => p.node.setAttribute("transform", `translate(${(x + k * p.bx).toFixed(1)},${(y + k * p.by).toFixed(1)})`));
+  const zoomed = k > 1.001;
+  $("map").classList.toggle("zoomed", zoomed);
+  $("zoom-level").textContent = zoomed ? `${k.toFixed(1)}×` : "";
+  $("zoom-in").disabled = k >= MAX_ZOOM - 0.001;
+  $("zoom-out").disabled = !zoomed;
+  $("zoom-reset").hidden = !zoomed;
+  clearTimeout(redrawTimer);
+  if (redraw === "now") drawBase();
+  else if (redraw === "later") redrawTimer = setTimeout(drawBase, 160);
+}
+
+function zoomAt(px, py, factor) {
+  if (!MAP) return;
+  const k = Math.min(MAX_ZOOM, Math.max(1, VIEW.k * factor));
+  const r = k / VIEW.k;
+  VIEW = { k, x: px - (px - VIEW.x) * r, y: py - (py - VIEW.y) * r };
+  clampView();
+  applyView();
+}
+
+function resetZoom() {
+  VIEW = { k: 1, x: 0, y: 0 };
+  applyView("now");
+}
+
+function setupMapZoom() {
+  const box = $("map");
+  const local = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  // Mouse wheel and trackpad pinch. At full size, scrolling out is left to the page.
+  box.addEventListener("wheel", (e) => {
+    if (!MAP) return;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    const f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0022));
+    if ((f > 1 && VIEW.k >= MAX_ZOOM) || (f < 1 && VIEW.k <= 1)) return;
+    e.preventDefault();
+    hideTip();
+    zoomAt(...local(e), f);
+  }, { passive: false });
+
+  // Double-click (or double-tap) empty map to zoom in; at maximum zoom it resets.
+  box.addEventListener("dblclick", (e) => {
+    if (e.target.closest(".pin, .map-zoom")) return;
+    e.preventDefault();
+    if (VIEW.k >= MAX_ZOOM - 0.001) resetZoom();
+    else zoomAt(...local(e), 2);
+  });
+
+  // Drag to move (when zoomed in) and two-finger pinch to zoom.
+  const pts = new Map();
+  let start = null, dragging = false, pinch = null, suppressClick = false;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+  box.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest(".map-zoom")) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, vx: VIEW.x, vy: VIEW.y }; dragging = false; }
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinch = { d: dist(a, b) || 1, mid: mid(a, b) };
+      dragging = true;
+      hideTip();
+      try { [...pts.keys()].forEach((id) => box.setPointerCapture(id)); } catch (err) { /* ignore */ }
+    }
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!pts.has(e.pointerId) || !MAP) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) {
+      const [a, b] = [...pts.values()];
+      const m = mid(a, b), nd = dist(a, b) || 1;
+      const r = box.getBoundingClientRect();
+      zoomAt(m.x - r.left, m.y - r.top, nd / pinch.d);
+      VIEW.x += m.x - pinch.mid.x;
+      VIEW.y += m.y - pinch.mid.y;
+      clampView();
+      applyView();
+      pinch = { d: nd, mid: m };
+      return;
+    }
+    if (!start || VIEW.k <= 1.001) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!dragging) {
+      if (Math.hypot(dx, dy) < 5) return;
+      dragging = true;
+      hideTip();
+      box.classList.add("dragging");
+      try { box.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    }
+    VIEW.x = start.vx + dx;
+    VIEW.y = start.vy + dy;
+    clampView();
+    applyView();
+  });
+  const end = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 1) {
+      const p = [...pts.values()][0];
+      start = { x: p.x, y: p.y, vx: VIEW.x, vy: VIEW.y };
+    } else if (pts.size === 0) {
+      if (dragging) { suppressClick = true; setTimeout(() => (suppressClick = false), 60); }
+      dragging = false;
+      start = null;
+      box.classList.remove("dragging");
+    }
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  // A drag that ends on a marker shouldn't count as selecting it.
+  box.addEventListener("click", (e) => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  const centre = () => [MAP.W / 2, MAP.H / 2];
+  $("zoom-in").addEventListener("click", () => MAP && zoomAt(...centre(), 1.6));
+  $("zoom-out").addEventListener("click", () => MAP && zoomAt(...centre(), 1 / 1.6));
+  $("zoom-reset").addEventListener("click", resetZoom);
+}
+
+function renderMap() {
+  const box = $("map");
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H || typeof d3 === "undefined" || !d3.geoNaturalEarth1) return;
+  box.querySelectorAll("svg").forEach((n) => n.remove());
+
+  // Keep the zoomed view across redraws (filters, data refresh); scale it on resize.
+  if (MAP && (MAP.W !== W || MAP.H !== H)) {
+    VIEW.x *= W / MAP.W;
+    VIEW.y *= H / MAP.H;
+  }
+  const sphere = { type: "Sphere" };
+  const proj0 = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], sphere);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "World map with incident markers" });
+  const layer = svgEl("g", { class: "map-layer" });
+  const grat = svgEl("path", { class: "grat" });
+  const sph = svgEl("path", { class: "grat edge" });
+  const land = svgEl("path", { class: "land" });
+  layer.append(grat, sph, land);
+  const pinLayer = svgEl("g", { class: "pins" });
+  svg.append(layer, pinLayer);
+  MAP = { W, H, proj0, svg, layer, grat, sphere: sph, land, pins: [], drawn: { ...VIEW } };
+  clampView();
 
   // markers
   const groups = groupByCountry(DATA.incidents).sort((a, b) => b.list.length - a.list.length);
@@ -246,33 +414,34 @@ function renderMap() {
   const order = [...groups].sort((a, b) => a.first.localeCompare(b.first));
   const active = $("f-country").value;
   groups.forEach((g) => {
-    const [x, y] = proj(COORDS[g.country]);
+    const [bx, by] = proj0(COORDS[g.country]);
     const r = (4 + Math.sqrt(g.list.length) * 2.6) * scale;
     const pin = svgEl("g", {
       class: `pin ${SEV_CLASS[g.worst]}${g.country === active ? " active" : ""}`,
-      transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`,
       tabindex: "0", role: "button",
       "aria-label": `${g.country}: ${g.list.length} incident${g.list.length > 1 ? "s" : ""}. Show in case files.`,
     });
+    const body = svgEl("g", { class: "pin-body" });
     const fresh = g.list.filter((x) => NEW_IDS.has(x.id) || CHANGED_IDS.has(x.id));
     if (fresh.length) {
       pin.classList.add("fresh");
-      if (!REDUCED) pin.appendChild(svgEl("circle", { class: "alert-ring", r: r + 2 }));
+      if (!REDUCED) body.appendChild(svgEl("circle", { class: "alert-ring", r: r + 2 }));
     }
-    if (g.recent && !REDUCED) pin.appendChild(svgEl("circle", { class: "ring", r }));
-    pin.appendChild(svgEl("circle", { class: "core", r }));
+    if (g.recent && !REDUCED) body.appendChild(svgEl("circle", { class: "ring", r }));
+    body.appendChild(svgEl("circle", { class: "core", r }));
     if (g.list.length > 1 && r >= 9) {
       const t = svgEl("text", { class: "count" });
       t.textContent = g.list.length;
-      pin.appendChild(t);
+      body.appendChild(t);
     }
+    pin.appendChild(body);
     const counts = ["Critical", "High", "Medium", "Low"].map((s) => [s, g.list.filter((r) => r.severity === s).length]).filter(([, n]) => n);
     const lines = [
       `${g.list.length} incident${g.list.length > 1 ? "s" : ""}: ` + counts.map(([s, n]) => `${n} ${s.toLowerCase()}`).join(", "),
       `Latest: ${g.list[0].victim} (${dateLabel(g.list[0].date, g.list[0].approx_date)})`,
     ];
     if (fresh.length) lines.push(`New or updated in the last refresh: ${fresh.map((x) => x.victim).join(", ")}`);
-    pin.addEventListener("mousemove", (e) => showTip(e, tipLines(g.country, lines)));
+    pin.addEventListener("mousemove", (e) => { if (!box.classList.contains("dragging")) showTip(e, tipLines(g.country, lines)); });
     pin.addEventListener("mouseleave", hideTip);
     pin.addEventListener("focus", (e) => showTip(e, tipLines(g.country, lines)));
     pin.addEventListener("blur", hideTip);
@@ -280,17 +449,17 @@ function renderMap() {
     pin.addEventListener("click", go);
     pin.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     if (firstMapDraw && !REDUCED) {
-      pin.style.opacity = "0";
       const i = order.indexOf(g);
-      pin.animate(
-        [{ opacity: 0, transform: `translate(${x}px,${y}px) scale(2.4)` }, { opacity: 1, transform: `translate(${x}px,${y}px) scale(1)` }],
-        { duration: 420, delay: 500 + i * (1500 / order.length), easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" }
-      );
+      body.animate([{ opacity: 0, transform: "scale(2.4)" }, { opacity: 1, transform: "scale(1)" }],
+        { duration: 420, delay: 500 + i * (1500 / order.length), easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
     }
-    svg.appendChild(pin);
+    pinLayer.appendChild(pin);
+    MAP.pins.push({ node: pin, bx, by });
   });
-  box.appendChild(svg);
+  box.prepend(svg);
   firstMapDraw = false;
+  drawBase();
+  applyView("none");
 
   const global = DATA.incidents.filter((r) => !COORDS[r.country]).length;
   const mg = $("map-global");
@@ -736,6 +905,7 @@ async function load() {
   // A visitor whose computer is set to plain UTC would otherwise see two identical UTC clocks.
   if (/^(Etc\/)?(UTC|GMT|Universal|Zulu)$/.test(LOCAL_TZ) || zoneLabel === "UTC") $("clk-local").closest(".clock-row").hidden = true;
   setupRefresh();
+  setupMapZoom();
   tickClocks();
   setInterval(tickClocks, 1000);
   setupFullscreen();

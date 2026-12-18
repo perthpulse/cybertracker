@@ -60,9 +60,16 @@
           <span>Global incident map</span>
           <span class="map-keys"><span class="key crit">Critical</span><span class="key high">High</span><span class="key med">Medium</span><span class="key low">Low</span></span>
         </div>
-        <div class="map" id="map"></div>
-        <div class="map-global" id="map-global"></div>
-        <p class="map-hint dim">Marker size shows how many incidents. Select a marker to filter the case files.</p>
+        <div class="map" id="map">
+          <div class="map-global" id="map-global"></div>
+          <div class="map-zoom" role="group" aria-label="Map zoom">
+            <span class="zoom-level" id="zoom-level" aria-live="polite"></span>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button>
+            <button type="button" id="zoom-reset" class="zoom-reset" hidden>Reset</button>
+          </div>
+        </div>
+        <p class="map-hint dim">Zoom with the scroll wheel, a pinch or + and −, then drag to move. Select a marker to filter the case files.</p>
       </section>
 
       <aside class="intercepts frame" aria-label="Latest incidents">
