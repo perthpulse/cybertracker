@@ -127,6 +127,7 @@ a:hover { color: #fff; }
 .threat-word { font: 700 20px/1.2 var(--display); letter-spacing: 0.06em; margin-top: 6px; text-transform: uppercase; }
 .threat-why { color: var(--dim); font-size: 11px; margin-top: 2px; }
 
+.clock-row[hidden] { display: none; }
 .clock-row { display: flex; justify-content: space-between; gap: 18px; border-bottom: 1px dashed var(--grid); padding: 5px 0; }
 .clock-k { color: var(--dim); font-size: 12px; }
 .clock-v { font: 600 20px/1 var(--display); color: var(--ice); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }

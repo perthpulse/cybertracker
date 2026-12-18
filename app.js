@@ -95,7 +95,10 @@ const BASE_TITLE = document.title;
 // The first clock shows the visitor's own local time, labelled with their time-zone city.
 const LOCAL_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
 function localZoneLabel() {
-  const city = LOCAL_TZ.includes("/") ? LOCAL_TZ.split("/").pop().replace(/_/g, " ") : "";
+  // Some browsers still report old zone names; show the current city names instead.
+  const RENAMED = { Calcutta: "Kolkata", Saigon: "Ho Chi Minh", Rangoon: "Yangon", Katmandu: "Kathmandu", Kiev: "Kyiv", Godthab: "Nuuk", Ulan_Bator: "Ulaanbaatar" };
+  let city = LOCAL_TZ.includes("/") ? LOCAL_TZ.split("/").pop() : "";
+  city = (RENAMED[city] || city).replace(/_/g, " ");
   if (city && LOCAL_TZ !== "Etc/UTC" && !LOCAL_TZ.startsWith("Etc/")) return city;
   try {
     return new Intl.DateTimeFormat("en-AU", { timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName").value;
