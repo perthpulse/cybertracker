@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:29:25Z",
+ "updated": "2026-12-18T00:34:19Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -4555,7 +4555,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Australian media union told members some details were compromised in a cyber incident at an unnamed technology provider linked to its systems. It cut access to the provider and is assessing what was taken.",
+   "summary": "Australian media union told members some details were compromised in a cyber incident at an unnamed technology provider linked to its systems. It cut access to the provider and is assessing what was taken. On 17 Dec STEM union Professionals Australia said an intruder accessed documents in its Microsoft 365 environment on 8–11 Dec via a flaw in a third-party tool linking its membership systems, describing it as part of a wider attack on several Australian unions.",
    "source": "Cyber Daily",
    "source_url": "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted"
   },
@@ -6049,6 +6049,69 @@
    "summary": "Unauthorised requests to the Japanese test provider's online exam application system on 28 Nov changed login IDs and passwords of examinees, and intruders viewed My Page details for about 530,000 News Current Affairs Ability Test accounts; another ~680,000 accounts across other certification exams had only credentials altered. The system was taken offline, patched and restored, and affected users are being told to reset passwords.",
    "source": "ScanNetSecurity",
    "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html"
+  },
+  {
+   "id": "I289",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Corrective Services NSW (Just Connect visits system)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 0.55,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unauthorised access to the online system used to book prison visits and appointments exposed information on current and former offenders, with about 550,000 unique records possibly compromised. Cyber Security NSW declared a major cyber incident; the system was taken offline and returned with the affected parts disabled. The minister said visitor, victim and staff data were not affected.",
+   "source": "Cyber Daily",
+   "source_url": "https://www.cyberdaily.au/security/14608-corrective-services-nsw-visitor-system-impacted-by-data-breach-major-incident-declared"
+  },
+  {
+   "id": "I290",
+   "date": "2026-12-14",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Alliance Airlines",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The FIFO and charter carrier told the ASX it became aware of a cyber incident on 14 Dec in which a small amount of personal information on current and former staff and contractors, plus commercial data, was taken. It says no customer data was accessed and flight operations were unaffected; the ACSC has been notified.",
+   "source": "Cyber Daily",
+   "source_url": "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack"
+  },
+  {
+   "id": "I291",
+   "date": "2026-11-29",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "NHK Culture Center",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 1.21,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The NHK-affiliated adult-education provider said its website was accessed without authorisation and names, addresses and phone numbers of about 1.21 million course participants, covering all records it held, were leaked. Bank account and card details were not included; further details of the intrusion were reported on 18 Dec.",
+   "source": "NHK News",
+   "source_url": "https://news.web.nhk/newsweb/na/nd-20261129de83350"
   }
  ],
  "ransomware_monthly": [
@@ -6149,7 +6212,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "18 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "18 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
