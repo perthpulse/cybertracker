@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T06:41:04Z",
+ "updated": "2026-12-18T16:08:07Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -7015,6 +7015,48 @@
    "summary": "The product-review platform had client shopper data accessed between 15 and 22 Oct, including names, emails, order numbers and order values. Germany's dm and NZ's Noel Leeming notified customers, followed in December by Australian retailers including Officeworks, Miele, Bondi Sands and The Abnormal Beauty Company.",
    "source": "Cyber Daily",
    "source_url": "https://www.cyberdaily.au/security/14513-bazaarvoice-hack-review-platform-used-by-hundreds-of-australian-retailers-discloses-global-data-breach"
+  },
+  {
+   "id": "I335",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Nikkan Sports (newspaper production system)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unauthorised access knocked out the sports daily's Tokyo newspaper typesetting and TV/radio listings systems on 8 Dec, disrupting its own papers and other newspapers that outsource page production and listings to it. The company suspects ransomware, cut the systems off and consulted police; any data leak is still under investigation.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/10/57010.html"
+  },
+  {
+   "id": "I336",
+   "date": "2026-11-20",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "Bell Financial Group (Bell Direct)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The ASX-listed broker disclosed unauthorised access to a limited number of IT systems in which some client data was likely accessed; it said client assets were safe and operations normal, and notified the ACSC, AFP and OAIC. The number of clients affected was not given.",
+   "source": "iTnews",
+   "source_url": "https://www.itnews.com.au/news/australias-bell-financial-says-some-client-data-likely-accessed-630479"
   }
  ],
  "ransomware_monthly": [
@@ -7115,7 +7157,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "18 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "19 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
