@@ -92,10 +92,19 @@ let alertTimer = null;
 const BASE_TITLE = document.title;
 
 // ---------- clocks ----------
+// The first clock shows the visitor's own local time, labelled with their time-zone city.
+const LOCAL_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+function localZoneLabel() {
+  const city = LOCAL_TZ.includes("/") ? LOCAL_TZ.split("/").pop().replace(/_/g, " ") : "";
+  if (city && LOCAL_TZ !== "Etc/UTC" && !LOCAL_TZ.startsWith("Etc/")) return city;
+  try {
+    return new Intl.DateTimeFormat("en-AU", { timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName").value;
+  } catch (e) { return "Local"; }
+}
 function tickClocks() {
   const now = new Date();
   const opts = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
-  $("clk-perth").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "Australia/Perth" });
+  $("clk-local").textContent = now.toLocaleTimeString("en-AU", opts);
   $("clk-utc").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "UTC" });
 }
 
@@ -592,12 +601,12 @@ function showModified() {
   node.classList.toggle("failed", checkFailed);
   node.title = checkFailed
     ? "The last hourly check couldn't reach GitHub. The page will try again next hour."
-    : "When data.json was last changed on GitHub (Perth time). The page checks for new data every hour.";
+    : "When data.json was last changed on GitHub, in your local time. The page checks for new data every hour.";
 }
 
 function feedUpdatedLabel() {
   // Falls back to the time written inside data.json if GitHub's API can't be reached.
-  return (MODIFIED || new Date(DATA.updated)).toLocaleString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+  return (MODIFIED || new Date(DATA.updated)).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
 // ---------- live refresh ----------
@@ -654,7 +663,7 @@ function showAlert(ransomChanged) {
   if (u) parts.push(`${u} updated`);
   if (ransomChanged) parts.push("new ransomware figures");
   $("alert-title").textContent = parts.join(" · ");
-  $("alert-time").textContent = `Data updated ${feedUpdatedLabel()} Perth time`;
+  $("alert-time").textContent = `Data updated ${feedUpdatedLabel()} your time`;
   const list = $("alert-list");
   list.textContent = "";
   newRows.slice(0, 4).forEach((r) => {
@@ -718,6 +727,11 @@ async function load() {
 
   $("app").hidden = false;
   showModified();
+  const zoneLabel = localZoneLabel();
+  $("clk-local-label").textContent = zoneLabel;
+  $("clk-local-label").title = LOCAL_TZ ? `Your local time (${LOCAL_TZ})` : "Your local time";
+  // A visitor whose computer is set to plain UTC would otherwise see two identical UTC clocks.
+  if (/^(Etc\/)?(UTC|GMT|Universal|Zulu)$/.test(LOCAL_TZ) || zoneLabel === "UTC") $("clk-local").closest(".clock-row").hidden = true;
   setupRefresh();
   tickClocks();
   setInterval(tickClocks, 1000);
