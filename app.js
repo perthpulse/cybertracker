@@ -4,8 +4,8 @@ const LAND_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json";
 
 const $ = (id) => document.getElementById(id);
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SEV_ORDER = { Critical: 0, High: 1, Medium: 2 };
-const SEV_CLASS = { Critical: "crit", High: "high", Medium: "med" };
+const SEV_ORDER = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+const SEV_CLASS = { Critical: "crit", High: "high", Medium: "med", Low: "low" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Approximate centre points [lon, lat] used to place map markers.
@@ -107,7 +107,7 @@ function tickClocks() {
 // ---------- threat level ----------
 function renderThreat(rows) {
   // Driven by how serious the past week's incidents were, not how many were logged.
-  // Medium incidents never raise the level; they only count toward "Guarded".
+  // Medium and low incidents never raise the level; they only count toward "Guarded".
   const recent = rows.filter((r) => !r.approx_date && daysAgo(r.date) <= 7);
   const crit = recent.filter((r) => r.severity === "Critical");
   const high = recent.filter((r) => r.severity === "High").length;
@@ -189,7 +189,7 @@ function groupByCountry(rows) {
   });
   return [...g.entries()].map(([country, list]) => {
     list.sort(byNewest);
-    const worst = list.reduce((w, r) => (SEV_ORDER[r.severity] < SEV_ORDER[w] ? r.severity : w), "Medium");
+    const worst = list.reduce((w, r) => (SEV_ORDER[r.severity] < SEV_ORDER[w] ? r.severity : w), "Low");
     return { country, list, worst, recent: list.some((r) => daysAgo(r.date) <= 7), first: list.at(-1).date };
   });
 }
@@ -259,7 +259,7 @@ function renderMap() {
       t.textContent = g.list.length;
       pin.appendChild(t);
     }
-    const counts = ["Critical", "High", "Medium"].map((s) => [s, g.list.filter((r) => r.severity === s).length]).filter(([, n]) => n);
+    const counts = ["Critical", "High", "Medium", "Low"].map((s) => [s, g.list.filter((r) => r.severity === s).length]).filter(([, n]) => n);
     const lines = [
       `${g.list.length} incident${g.list.length > 1 ? "s" : ""}: ` + counts.map(([s, n]) => `${n} ${s.toLowerCase()}`).join(", "),
       `Latest: ${g.list[0].victim} (${dateLabel(g.list[0].date, g.list[0].approx_date)})`,
@@ -346,7 +346,7 @@ function monthsChart() {
   const W = Math.max(box.clientWidth, 280), H = 210, pb = 22, pt = 16;
   const byMonth = {};
   DATA.incidents.forEach((r) => {
-    byMonth[r.month] = byMonth[r.month] || { Critical: 0, High: 0, Medium: 0, total: 0 };
+    byMonth[r.month] = byMonth[r.month] || { Critical: 0, High: 0, Medium: 0, Low: 0, total: 0 };
     byMonth[r.month][r.severity]++;
     byMonth[r.month].total++;
   });
@@ -359,7 +359,7 @@ function monthsChart() {
     const d = byMonth[m];
     const g = svgEl("g", { class: "bar-g" });
     let y = H - pb;
-    ["Medium", "High", "Critical"].forEach((s) => {
+    ["Low", "Medium", "High", "Critical"].forEach((s) => {
       const h = ((H - pb - pt) * d[s]) / max;
       if (!h) return;
       y -= h;
@@ -371,7 +371,7 @@ function monthsChart() {
     const l = svgEl("text", { x: i * bw + bw / 2, y: H - 6, "text-anchor": "middle" });
     l.textContent = monthLabel(m);
     g.appendChild(l);
-    g.addEventListener("mousemove", (e) => showTip(e, tipLines(`${monthLabel(m)} 2026`, [`${d.total} incidents`, `${d.Critical} critical, ${d.High} high, ${d.Medium} medium`])));
+    g.addEventListener("mousemove", (e) => showTip(e, tipLines(`${monthLabel(m)} 2026`, [`${d.total} incidents`, `${d.Critical} critical, ${d.High} high, ${d.Medium} medium, ${d.Low} low`])));
     g.addEventListener("mouseleave", hideTip);
     svg.appendChild(g);
   });
@@ -459,7 +459,7 @@ function fillSelect(id, values) {
   s.value = values.includes(keep) ? keep : "";
 }
 function fillSelects() {
-  fillSelect("f-severity", ["Critical", "High", "Medium"]);
+  fillSelect("f-severity", ["Critical", "High", "Medium", "Low"]);
   fillSelect("f-sector", [...new Set(DATA.incidents.map((r) => r.sector))].sort());
   fillSelect("f-country", [...new Set(DATA.incidents.map((r) => r.country))].sort());
 }

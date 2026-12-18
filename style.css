@@ -8,6 +8,7 @@
   --amber-dim: #8a6410;
   --alarm: #ff3b30;
   --ice: #7fdcff;
+  --low: #9fb3c2;
   --text: #d8e4ec;
   --dim: #6f8799;
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
@@ -162,6 +163,7 @@ a:hover { color: #fff; }
 .pin.crit .core { fill: var(--alarm); } .pin.crit .ring { stroke: var(--alarm); }
 .pin.high .core { fill: var(--amber); } .pin.high .ring { stroke: var(--amber); }
 .pin.med .core { fill: var(--ice); } .pin.med .ring { stroke: var(--ice); }
+.pin.low .core { fill: var(--low); } .pin.low .ring { stroke: var(--low); }
 .pin.active .core, .pin:focus-visible .core { stroke: #fff; stroke-width: 2.5; }
 .pin .count { font: 600 10px var(--mono); fill: var(--void); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
@@ -173,7 +175,7 @@ a:hover { color: #fff; }
 .map-keys { display: inline-flex; gap: 14px; color: var(--text); }
 .map-hint { font-size: 12px; margin: 8px 0 0; }
 .key::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.key.crit::before { background: var(--alarm); } .key.high::before { background: var(--amber); } .key.med::before { background: var(--ice); }
+.key.crit::before { background: var(--alarm); } .key.high::before { background: var(--amber); } .key.med::before { background: var(--ice); } .key.low::before { background: var(--low); }
 
 .intercepts { display: flex; flex-direction: column; min-height: 0; }
 .intercept-list { list-style: none; margin: 0; padding: 0 4px 0 0; overflow-y: auto; max-height: 440px; scrollbar-width: thin; scrollbar-color: var(--grid-hi) transparent; }
@@ -183,8 +185,8 @@ a:hover { color: #fff; }
 .intercept-victim { font: 700 19px/1.1 var(--display); letter-spacing: 0.02em; margin: 3px 0 4px; color: #fff; }
 .intercept-sum { font-size: 12px; color: var(--text); opacity: 0.85; margin: 0; }
 .lvl { font-weight: 600; white-space: nowrap; }
-.lvl.Critical { color: var(--alarm); } .lvl.High { color: var(--amber); } .lvl.Medium { color: var(--ice); }
-.lvl.Critical::before { content: "■ "; } .lvl.High::before { content: "▲ "; } .lvl.Medium::before { content: "● "; }
+.lvl.Critical { color: var(--alarm); } .lvl.High { color: var(--amber); } .lvl.Medium { color: var(--ice); } .lvl.Low { color: var(--low); }
+.lvl.Critical::before { content: "■ "; } .lvl.High::before { content: "▲ "; } .lvl.Medium::before { content: "● "; } .lvl.Low::before { content: "○ "; }
 
 /* ---------- ticker ---------- */
 .ticker {
@@ -218,7 +220,7 @@ a:hover { color: #fff; }
 .chart text { fill: var(--dim); font: 11px var(--mono); }
 .chart .val { fill: var(--text); }
 .chart .axis { stroke: var(--grid); }
-.chart .seg-Critical { fill: var(--alarm); } .chart .seg-High { fill: var(--amber); } .chart .seg-Medium { fill: var(--ice); }
+.chart .seg-Critical { fill: var(--alarm); } .chart .seg-High { fill: var(--amber); } .chart .seg-Medium { fill: var(--ice); } .chart .seg-Low { fill: var(--low); }
 .chart .hbar { fill: var(--amber); } .chart .hbar.red { fill: var(--alarm); }
 .chart .line { fill: none; stroke: var(--alarm); stroke-width: 2; filter: drop-shadow(0 0 4px rgba(255, 59, 48, 0.8)); }
 .chart .area { fill: url(#ransomGlow); }
@@ -257,6 +259,7 @@ td.brief { min-width: 300px; max-width: 62ch; }
 tr.Critical td:first-child { box-shadow: inset 3px 0 0 var(--alarm); }
 tr.High td:first-child { box-shadow: inset 3px 0 0 var(--amber); }
 tr.Medium td:first-child { box-shadow: inset 3px 0 0 var(--ice); }
+tr.Low td:first-child { box-shadow: inset 3px 0 0 var(--low); }
 
 .foot { color: var(--dim); font-size: 12px; padding: 22px 0 10px; }
 .foot dl { display: grid; grid-template-columns: max-content minmax(0, 80ch); gap: 6px 16px; margin: 0; }
@@ -370,6 +373,7 @@ tr.fresh td { background: rgba(255, 59, 48, 0.07); }
   #t tr.Critical, #t tr.High, #t tr.Medium { box-shadow: inset 3px 0 0 var(--ice); }
   #t tr.Critical { box-shadow: inset 3px 0 0 var(--alarm); }
   #t tr.High { box-shadow: inset 3px 0 0 var(--amber); }
+  #t tr.Low { box-shadow: inset 3px 0 0 var(--low); }
   #t tr td:first-child { box-shadow: none; display: inline; margin-right: 12px; color: var(--dim); }
   #t tr td:nth-child(2) { display: inline; }
   #t td.target { font-size: 21px; margin: 4px 0 2px; }
