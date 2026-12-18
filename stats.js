@@ -14,7 +14,7 @@
 
   const API = "https://abacus.jasoncameron.dev";
   const NS = "perthpulse-cyber-tracker"; // counter namespace on Abacus
-  const REFRESH_MS = 15 * 60 * 1000;
+  const REFRESH_MS = 60 * 60 * 1000;
 
   const box = document.getElementById("stats");
   const perthDay = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date());

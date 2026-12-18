@@ -81,8 +81,9 @@ const PAGE = 40;
 let shown = PAGE;
 
 // live refresh
-const CHECK_MS = 15 * 60 * 1000;
+const CHECK_MS = 60 * 60 * 1000;   // re-check data.json every hour
 let lastText = null;          // raw text of the last data.json we drew
+let MODIFIED = null;          // when data.json was last changed on GitHub (its latest commit)
 let nextCheckAt = 0;
 let checkFailed = false;
 let NEW_IDS = new Set();      // incidents that appeared in the latest refresh
@@ -96,12 +97,6 @@ function tickClocks() {
   const opts = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
   $("clk-perth").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "Australia/Perth" });
   $("clk-utc").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "UTC" });
-  const nc = $("next-check");
-  if (nextCheckAt) {
-    const s = Math.max(0, Math.round((nextCheckAt - Date.now()) / 1000));
-    nc.textContent = `${checkFailed ? "retry " : ""}${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    nc.classList.toggle("failed", checkFailed);
-  }
 }
 
 // ---------- threat level ----------
@@ -578,8 +573,31 @@ async function fetchData() {
   return { text, d };
 }
 
+// GitHub's raw files carry no modified date, so ask the GitHub API for the
+// time of the latest commit that changed data.json.
+const COMMITS_URL = "https://api.github.com/repos/perthpulse/cybertracker/commits?path=data.json&sha=main&per_page=1";
+async function fetchModified() {
+  try {
+    const res = await fetch(COMMITS_URL, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) return;
+    const c = await res.json();
+    const t = c && c[0] && c[0].commit && (c[0].commit.committer || c[0].commit.author).date;
+    if (t) MODIFIED = new Date(t);
+  } catch (e) { /* keep the last known time */ }
+}
+
+function showModified() {
+  const node = $("feed-updated");
+  node.textContent = feedUpdatedLabel();
+  node.classList.toggle("failed", checkFailed);
+  node.title = checkFailed
+    ? "The last hourly check couldn't reach GitHub. The page will try again next hour."
+    : "When data.json was last changed on GitHub (Perth time). The page checks for new data every hour.";
+}
+
 function feedUpdatedLabel() {
-  return new Date(DATA.updated).toLocaleString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+  // Falls back to the time written inside data.json if GitHub's API can't be reached.
+  return (MODIFIED || new Date(DATA.updated)).toLocaleString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
 // ---------- live refresh ----------
@@ -595,9 +613,10 @@ async function checkForUpdates() {
     checkFailed = false;
   } catch (e) {
     checkFailed = true;  // keep showing the data we have; try again next time
+    showModified();
     return;
   }
-  if (got.text === lastText) return;  // nothing changed: leave the page alone
+  if (got.text === lastText) { showModified(); return; }  // nothing changed: leave the page alone
 
   const old = DATA;
   const oldById = new Map(old.incidents.map((r) => [r.id, JSON.stringify(r)]));
@@ -608,8 +627,9 @@ async function checkForUpdates() {
 
   lastText = got.text;
   DATA = got.d;
+  await fetchModified();
   drawAll(prevTotals);
-  $("feed-updated").textContent = feedUpdatedLabel();
+  showModified();
   flash($("feed-updated").closest(".clock-row"));
   if (NEW_IDS.size || CHANGED_IDS.size || ransomChanged) showAlert(ransomChanged);
 }
@@ -634,7 +654,7 @@ function showAlert(ransomChanged) {
   if (u) parts.push(`${u} updated`);
   if (ransomChanged) parts.push("new ransomware figures");
   $("alert-title").textContent = parts.join(" · ");
-  $("alert-time").textContent = `Feed updated ${feedUpdatedLabel()} Perth time`;
+  $("alert-time").textContent = `Data updated ${feedUpdatedLabel()} Perth time`;
   const list = $("alert-list");
   list.textContent = "";
   newRows.slice(0, 4).forEach((r) => {
@@ -684,6 +704,7 @@ function setupRefresh() {
 
 async function load() {
   const landPromise = loadLand();
+  const modifiedPromise = fetchModified();
   try {
     const got = await fetchData();
     DATA = got.d;
@@ -693,10 +714,10 @@ async function load() {
     return;
   }
   $("boot-line").textContent = `Decrypting ${DATA.incidents.length} case files`;
-  await landPromise;
+  await Promise.all([landPromise, modifiedPromise]);
 
   $("app").hidden = false;
-  $("feed-updated").textContent = feedUpdatedLabel();
+  showModified();
   setupRefresh();
   tickClocks();
   setInterval(tickClocks, 1000);
