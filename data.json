@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:34:19Z",
+ "updated": "2026-12-18T06:28:10Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -6112,6 +6112,48 @@
    "summary": "The NHK-affiliated adult-education provider said its website was accessed without authorisation and names, addresses and phone numbers of about 1.21 million course participants, covering all records it held, were leaked. Bank account and card details were not included; further details of the intrusion were reported on 18 Dec.",
    "source": "NHK News",
    "source_url": "https://news.web.nhk/newsweb/na/nd-20261129de83350"
+  },
+  {
+   "id": "I292",
+   "date": "2026-11-27",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "Japan Kanji Aptitude Testing Foundation (Kanken group book-ordering site, via Flight Solutions)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.20674,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "An intruder exploited an unpatched flaw in the management site of contractor Flight Solutions, which runs Kanken's group book-ordering site, stole credentials and used the contractor's link to reach Kanken's server. Contact details for about 206,740 test-venue organisations were exposed; the ordering site has been suspended since 1 Dec.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57095.html"
+  },
+  {
+   "id": "I293",
+   "date": "2026-12-02",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Menicon (ClickMiru contact-lens ordering service)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.000813,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The contact-lens maker detected unauthorised access to the server behind its ClickMiru ordering service and shut it down; names, birth dates, addresses, contact details and lens prescriptions of up to 813 customers may have leaked. ClickMiru and Club Menicon remain offline.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57093.html"
   }
  ],
  "ransomware_monthly": [
@@ -6212,7 +6254,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "18 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "18 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
@@ -6220,7 +6262,7 @@
   },
   {
    "label": "Scope",
-   "value": "Confirmed, publicly reported incidents. Notable incidents only before 16 Dec 2026; from 16 Dec 2026, incidents are added if they affect at least 10,000 people or records, disrupt a hospital, school, council, utility or government body, involve crypto or funds theft of US$1M or more, hit a well-known organisation, or are state-linked. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
+   "value": "Confirmed, publicly reported incidents. Notable incidents only before 16 Dec 2026; on 16–17 Dec 2026, incidents were added if they affected at least 10,000 people or records, disrupted a hospital, school, council, utility or government body, involved crypto or funds theft of US$1M or more, hit a well-known organisation, or were state-linked; from 18 Dec 2026, smaller confirmed incidents are included as well. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
   }
  ]
 }
