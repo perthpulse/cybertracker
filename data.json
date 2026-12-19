@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:09:53Z",
+ "updated": "2026-12-19T16:14:37Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -7057,6 +7057,27 @@
    "summary": "The ASX-listed broker disclosed unauthorised access to a limited number of IT systems in which some client data was likely accessed; it said client assets were safe and operations normal, and notified the ACSC, AFP and OAIC. The number of clients affected was not given.",
    "source": "iTnews",
    "source_url": "https://www.itnews.com.au/news/australias-bell-financial-says-some-client-data-likely-accessed-630479"
+  },
+  {
+   "id": "I337",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "US State Department (systems taken offline)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Government",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "An internal memo reported by Reuters said the State Department took some systems offline after a potential security incident, with its cyber incident response team investigating. It was the department's second hack-related disruption in weeks, after the SHIFTS embassy payment system breach; scope and any data loss were not disclosed.",
+   "source": "Reuters",
+   "source_url": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
   }
  ],
  "ransomware_monthly": [
@@ -7157,7 +7178,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "19 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "20 Dec 2026 (just after midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
