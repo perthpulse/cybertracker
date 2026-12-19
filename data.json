@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:08:07Z",
+ "updated": "2026-12-19T04:09:53Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1384,7 +1384,7 @@
    "actor": "Unnamed cyber criminals",
    "actor_category": "Criminal / extortion group",
    "state_nexus": "None",
-   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, costing ~A$180M in sales in six days; online shopping to stay down until the New Year. Supplier Inghams flagged an A$10–20M hit.",
+   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, costing ~A$180M in sales in six days; online shopping to stay down until the New Year. Supplier Inghams flagged an A$10–20M hit. On 17 Dec it won interim NSW Supreme Court orders barring the unknown attackers from publishing, selling or publicising the stolen data.",
    "source": "The Record; Cybernews",
    "source_url": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms"
   },
@@ -2329,7 +2329,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Breach at a third-party employee-enquiry platform exposed data on current and former staff and contractors.",
+   "summary": "Breach at a third-party employee-enquiry platform exposed data on current and former staff and contractors. On 17 Dec Virgin Australia said no customer data was affected.",
    "source": "Reuters (via The Standard)",
    "source_url": "https://www.thestandard.com.hk/world/article/351105/Australian-cyber-breaches-mount-in-2026"
   },
@@ -2959,7 +2959,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "A caller posing as IT helpdesk talked a staffer into granting remote access, exposing documents in what the agency called a major incident; Legal Aid Queensland lost ~800 documents to a similar call days earlier.",
+   "summary": "A caller posing as IT helpdesk talked a staffer into granting remote access, exposing documents in what the agency called a major incident; Legal Aid Queensland lost ~800 documents to a similar call days earlier. On 17 Dec the 2027 Dataleaks group claimed the hack, alleging family law case data was taken (claim unverified).",
    "source": "ABC News (Australia)",
    "source_url": "https://www.abc.net.au/news/2026-12-16/nsw-ai-threat-legal-aid-nsw-police-cyber-attack/107505080"
   },
@@ -7157,7 +7157,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "19 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "19 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
