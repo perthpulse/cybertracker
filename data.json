@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T09:21:07Z",
+ "updated": "2026-12-20T10:23:54Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2623,7 +2623,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec.",
+   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands.",
    "source": "BleepingComputer",
    "source_url": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
   },
@@ -7141,6 +7141,27 @@
    "summary": "Spain's tax agency confirmed unauthorised mass queries between 4 and 9 Dec that abused the autocomplete in its online modelo 289 form to harvest names linked to tax ID numbers; it says returns, bank data and passwords were not reached, closed the form and warned of follow-on phishing.",
    "source": "Maldita.es",
    "source_url": "https://maldita.es/desinfo/20261218/la-agencia-tributaria-ha-sufrido-un-ciberataque-que-ha-permitido-acceder-a-todos-los-datos-de-los-contribuyentes/"
+  },
+  {
+   "id": "I341",
+   "date": "2026-12-18",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "AMP Bank (mortgage technology provider Simpology)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Low",
+   "records_m": 0.00495,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A breach at Simpology, a technology provider supporting AMP Bank's mortgage lending, exposed identity documents, personal details and mortgage application records of about 4,950 home loan customers; AMP said savings and transaction accounts were not affected.",
+   "source": "AMP statement",
+   "source_url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update"
   }
  ],
  "ransomware_monthly": [
