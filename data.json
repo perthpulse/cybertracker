@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:14:37Z",
+ "updated": "2026-12-20T04:10:03Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -5978,12 +5978,12 @@
    "attack_type": "Data theft / breach",
    "vector": "Software vulnerability",
    "severity": "Critical",
-   "records_m": 81.3,
+   "records_m": 82.04,
    "loss_usd_m": null,
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Intrusion into the Arara Message bulk-email platform leaked about 81.3M email addresses belonging to hundreds of client companies and local governments, including SEGA; the service was suspended. A December follow-up report traced the entry point to an SQL injection flaw on the server.",
+   "summary": "Intrusion into the Arara Message bulk-email platform leaked about 82M unique email addresses (around 47M with names or phone numbers) belonging to 369 client companies and local governments, including SEGA; the service was suspended. A December follow-up report traced the entry point to an SQL injection flaw on the server.",
    "source": "ScanNetSecurity",
    "source_url": "https://scan.netsecurity.ne.jp/article/2026/11/12/56759.html"
   },
@@ -7078,6 +7078,48 @@
    "summary": "An internal memo reported by Reuters said the State Department took some systems offline after a potential security incident, with its cyber incident response team investigating. It was the department's second hack-related disruption in weeks, after the SHIFTS embassy payment system breach; scope and any data loss were not disclosed.",
    "source": "Reuters",
    "source_url": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
+  },
+  {
+   "id": "I338",
+   "date": "2026-10-15",
+   "month": "2026-10",
+   "approx_date": false,
+   "victim": "SourceNext",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Critical",
+   "records_m": 22.52,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "An attacker mass-queried an unauthenticated internal member API that a contractor had left reachable from the internet (9–11 Oct), pulling data tied to about 22.5M SourceNext IDs, including names, addresses, birthdates and readable passwords; all passwords were reset. The company's final report came on 11 Dec; card data was not involved.",
+   "source": "SourceNext statement",
+   "source_url": "https://www.sourcenext.com/support/i/2026/1211_info/"
+  },
+  {
+   "id": "I339",
+   "date": "2026-12-06",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Liberty Mutual (claims photo-submission vendor)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Redwire (claimed)",
+   "actor_category": "Criminal / extortion group",
+   "state_nexus": "None",
+   "summary": "The insurer is investigating a breach at an unnamed vendor used for submitting homeowners-claim photos after the new Redwire extortion group emailed customers, claiming about 165,000 customer records and 257,000 home photos; Liberty Mutual cut the vendor's access and reported no impact on its own systems.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers"
   }
  ],
  "ransomware_monthly": [
@@ -7178,7 +7220,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "20 Dec 2026 (just after midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
+   "value": "20 Dec 2026 (around noon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech and news reports)."
   },
   {
    "label": "Severity",
