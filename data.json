@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T10:45:59Z",
+ "updated": "2026-12-20T16:11:45Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -7792,6 +7792,27 @@
    "summary": "The furniture retailer took systems offline after a major cyber incident and processed orders and deliveries manually; offshore criminals reportedly demanded a ransom, though the company found no evidence customer data was accessed.",
    "source": "SmartCompany",
    "source_url": "https://www.smartcompany.com.au/retail/nick-scali-manually-processes-orders-cyber-breach-forced-systems-offline/"
+  },
+  {
+   "id": "I372",
+   "date": "2026-12-12",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "French social ministries (Health and Labour shared hosting platform)",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "An intrusion detected on 6 Dec on a shared hosting platform running several applications of France's Health and Labour ministries was confirmed on 12 Dec; a crisis unit was set up and ANSSI is assessing what data may have been accessed. It was disclosed alongside the separate DG Trésor intrusion, and essential services stayed up.",
+   "source": "KultureGeek",
+   "source_url": "https://kulturegeek.fr/news-365992/cyberattaques-vise-ministeres-leconomie-travail-sante"
   }
  ],
  "ransomware_monthly": [
@@ -7892,11 +7913,11 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "20 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "21 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
-   "value": "Claude's rating. Critical = >10M records, >US$100M lost, critical-infrastructure/physical impact or national-security intrusion. High = major outage, 1–10M records or significant theft. Medium = contained or limited impact. Low = minor incident: fewer than 10,000 people or records affected, with no service disruption, ransomware or funds lost."
+   "value": "Claude's rating. Critical = >10M records, >US$100M lost, critical-infrastructure/physical impact or national-security intrusion. High = major outage, 1–10M records or significant theft. Medium = contained or limited impact (10,000 or more people/records, or any service disruption or ransomware, or the count is unknown). Low = minor incident: fewer than 10,000 people or records affected (or the victim says only a very small number), with no service disruption, ransomware or funds lost."
   },
   {
    "label": "Scope",
