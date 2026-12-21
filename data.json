@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T04:16:32Z",
+ "updated": "2026-12-21T06:18:38Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2623,7 +2623,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie.",
+   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec.",
    "source": "BleepingComputer",
    "source_url": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
   },
@@ -8018,7 +8018,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "21 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "21 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
