@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:18:38Z",
+ "updated": "2026-12-21T13:17:20Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2266,7 +2266,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Unauthorised party accessed a database holding contact details of about 70k customers and suppliers.",
+   "summary": "Unauthorised party accessed a database holding contact details of about 70k customers and suppliers. On 14 Dec Bunnings said the same attackers had also reached its e-commerce websites and apps, exposing online customers' names, addresses, emails, phone numbers and order details.",
    "source": "iTnews",
    "source_url": "https://itnews.com.au/news/bunnings-data-breach-impacts-70000-customers-and-suppliers-631034"
   },
@@ -7918,6 +7918,27 @@
    "summary": "Konami said an intruder accessed its Konami Style web store on 16 Dec, exposing up to about 2.24 million customer registrations (names, birth dates, addresses, phones, emails, purchase history) from 2003 onwards plus about 6 million cumulative shipping records and some game digital codes; no card data was involved and the shop was suspended. Konami Sports separately said about 390,000 customers of its former online shop, run on the same systems, were exposed, including about 2,800 expired card numbers with security codes.",
    "source": "TechnoEdge",
    "source_url": "https://www.techno-edge.net/article/2026/12/18/6067.html"
+  },
+  {
+   "id": "I378",
+   "date": "2026-12-18",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Renfe (Renfe Viajeros)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Spain's state rail operator confirmed that attackers who got into its corporate systems (detected 14 Dec, data taken 13 Dec) stole registered web users' emails, phone numbers, hashed passwords and Más Renfe loyalty card numbers; it said card data and ID documents were not affected and has not given a count.",
+   "source": "Xataka",
+   "source_url": "https://www.xataka.com/seguridad/renfe-confirma-robo-datos-usuarios-detectar-ciberataque-pasado-lunes"
   }
  ],
  "ransomware_monthly": [
@@ -8018,7 +8039,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "21 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "21 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
