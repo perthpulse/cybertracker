@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:11:45Z",
+ "updated": "2026-12-21T03:36:09Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1384,7 +1384,7 @@
    "actor": "Unnamed cyber criminals",
    "actor_category": "Criminal / extortion group",
    "state_nexus": "None",
-   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, costing ~A$180M in sales in six days; online shopping to stay down until the New Year. Supplier Inghams flagged an A$10–20M hit. On 17 Dec it won interim NSW Supreme Court orders barring the unknown attackers from publishing, selling or publicising the stolen data.",
+   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, costing ~A$180M in sales in six days; online shopping to stay down until the New Year. Supplier Inghams flagged an A$10–20M hit. On 17 Dec it won interim NSW Supreme Court orders barring the unknown attackers from publishing, selling or publicising the stolen data. Woolworths New Zealand later said NZ customers' names, contact details, addresses and dates of birth may also have been accessed.",
    "source": "The Record; Cybernews",
    "source_url": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms"
   },
@@ -7813,6 +7813,90 @@
    "summary": "An intrusion detected on 6 Dec on a shared hosting platform running several applications of France's Health and Labour ministries was confirmed on 12 Dec; a crisis unit was set up and ANSSI is assessing what data may have been accessed. It was disclosed alongside the separate DG Trésor intrusion, and essential services stayed up.",
    "source": "KultureGeek",
    "source_url": "https://kulturegeek.fr/news-365992/cyberattaques-vise-ministeres-leconomie-travail-sante"
+  },
+  {
+   "id": "I373",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Aena (Spanish airport operator)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Aena said an external actor gained unauthorised access, detected on 14 Dec, and leaked information from several internal document repositories; Aena Parking customers were warned their names, emails, phone numbers and number plates may be exposed. Airport operations were not affected and the volume of data is still being assessed.",
+   "source": "Aena statement",
+   "source_url": "https://www.aena.es/es/prensa/comunicado-de-prensa-de-aena-del-16-12-2026.html"
+  },
+  {
+   "id": "I374",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "SEUR (SEUR Pro business platform)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Parcel carrier SEUR confirmed a security incident affecting SEUR Pro, the platform used by its business customers; it said the incident was resolved but had not disclosed what data or how many customers were affected.",
+   "source": "Ecosistema Startup",
+   "source_url": "https://ecosistemastartup.com/aena-y-seur-sufren-incidentes-de-ciberseguridad-en-espana/"
+  },
+  {
+   "id": "I375",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "LaLiga (fan database)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Spain's football league disclosed that a third party extracted data from its fan database, discovered on 18 Nov; user IDs and emails, and for some fans names, aliases, phone numbers and country, were exposed. It said passwords and payment data were not involved and notified the AEPD and police.",
+   "source": "Vozpópuli",
+   "source_url": "https://www.vozpopuli.com/economia/empresas/laliga-sufre-un-ciberataque-y-expone-los-datos-de-miles-de-aficionados-del-futbol-espanol-.html"
+  },
+  {
+   "id": "I376",
+   "date": "2026-12-11",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Organización Nacional de Trasplantes (ONT)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Healthcare",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Spain's national transplant organisation confirmed a cyberattack on its information systems from 11 to 13 Dec; it suspended remote links with hospitals, which switched to phone coordination, but said donation and transplant activity continued and no data leak had been found.",
+   "source": "CR Hoy (AFP)",
+   "source_url": "https://crhoy.com/mundo/ola-de-ciberataques-afecta-a-empresas-y-organismos-en-espana/"
   }
  ],
  "ransomware_monthly": [
@@ -7913,7 +7997,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "21 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "21 Dec 2026 (late morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
