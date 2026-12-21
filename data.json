@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:36:09Z",
+ "updated": "2026-12-21T04:16:32Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -7897,6 +7897,27 @@
    "summary": "Spain's national transplant organisation confirmed a cyberattack on its information systems from 11 to 13 Dec; it suspended remote links with hospitals, which switched to phone coordination, but said donation and transplant activity continued and no data leak had been found.",
    "source": "CR Hoy (AFP)",
    "source_url": "https://crhoy.com/mundo/ola-de-ciberataques-afecta-a-empresas-y-organismos-en-espana/"
+  },
+  {
+   "id": "I377",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Konami Digital Entertainment (Konami Style online shop)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 2.24,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Konami said an intruder accessed its Konami Style web store on 16 Dec, exposing up to about 2.24 million customer registrations (names, birth dates, addresses, phones, emails, purchase history) from 2003 onwards plus about 6 million cumulative shipping records and some game digital codes; no card data was involved and the shop was suspended. Konami Sports separately said about 390,000 customers of its former online shop, run on the same systems, were exposed, including about 2,800 expired card numbers with security codes.",
+   "source": "TechnoEdge",
+   "source_url": "https://www.techno-edge.net/article/2026/12/18/6067.html"
   }
  ],
  "ransomware_monthly": [
@@ -7997,7 +8018,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "21 Dec 2026 (late morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "21 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
