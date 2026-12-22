@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:17:20Z",
+ "updated": "2026-12-22T04:16:20Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -6424,7 +6424,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "A third party accessed the Chatplus chat system the logistics group uses for customer enquiries; Yamato suspended chat support and said personal information may have leaked.",
+   "summary": "A third party accessed the Chatplus chat system the logistics group uses for customer enquiries; Yamato suspended chat support and said personal information may have leaked. Electronics maker Elecom said on 21 Dec that the same Chatplus breach may have exposed up to about 110,000 customer records from its support chat.",
    "source": "ScanNetSecurity",
    "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56980.html"
   },
@@ -7939,6 +7939,90 @@
    "summary": "Spain's state rail operator confirmed that attackers who got into its corporate systems (detected 14 Dec, data taken 13 Dec) stole registered web users' emails, phone numbers, hashed passwords and Más Renfe loyalty card numbers; it said card data and ID documents were not affected and has not given a count.",
    "source": "Xataka",
    "source_url": "https://www.xataka.com/seguridad/renfe-confirma-robo-datos-usuarios-detectar-ciberataque-pasado-lunes"
+  },
+  {
+   "id": "I379",
+   "date": "2026-12-08",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "PAL Co. (PAL CLOSET online store; 3COINS operator)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "High",
+   "records_m": 9.6,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The fashion and lifestyle retailer behind 3COINS disclosed unauthorised access to its PAL CLOSET e-commerce site in early December; a follow-up report put the leaked member records at about 9.6 million. The site reopened after the vulnerability was fixed.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/21/57108.html"
+  },
+  {
+   "id": "I380",
+   "date": "2026-12-15",
+   "month": "2026-12",
+   "approx_date": true,
+   "victim": "Osaka Gas",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Utilities & energy",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Osaka Gas reported unauthorised access to company systems in December and suspended some customer-facing services while it investigated; a second report followed on 21 Dec. Gas supply was not reported as affected.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/21/57110.html"
+  },
+  {
+   "id": "I381",
+   "date": "2026-12-21",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Scala Communications (i-entry survey and form system)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Scala Communications reported unauthorised access to its i-entry survey and entry-form system, which corporate clients use to collect personal details; the number of people affected was not stated.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/21/57109.html"
+  },
+  {
+   "id": "I382",
+   "date": "2026-11-23",
+   "month": "2026-11",
+   "approx_date": false,
+   "victim": "Monadnock Community Hospital",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Healthcare",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A cyber incident at the Peterborough, New Hampshire hospital took down radiology and lab systems, delayed major surgeries and put it on ambulance diversion; about five weeks on, most operations had resumed but imaging was still suspended. No attacker has been named.",
+   "source": "Boston Globe",
+   "source_url": "https://bostonglobe.com/2026/12/19/business/hospital-cyberattack-new-hampshire"
   }
  ],
  "ransomware_monthly": [
@@ -8039,7 +8123,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "21 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "22 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
