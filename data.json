@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:16:20Z",
+ "updated": "2026-12-22T09:24:25Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -8023,6 +8023,90 @@
    "summary": "A cyber incident at the Peterborough, New Hampshire hospital took down radiology and lab systems, delayed major surgeries and put it on ambulance diversion; about five weeks on, most operations had resumed but imaging was still suspended. No attacker has been named.",
    "source": "Boston Globe",
    "source_url": "https://bostonglobe.com/2026/12/19/business/hospital-cyberattack-new-hampshire"
+  },
+  {
+   "id": "I383",
+   "date": "2026-12-20",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Australian Department of Home Affairs",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The federal department said on 20 Dec it was responding to a cyber incident affecting a limited number of non-core online services and took some online forms and portals offline as a precaution while it investigates; it has not said whether data was accessed.",
+   "source": "Al Jazeera",
+   "source_url": "https://aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department"
+  },
+  {
+   "id": "I384",
+   "date": "2026-12-20",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Eurostar",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Eurostar confirmed a 17 Dec cyberattack via a supplier's application that may have exposed passengers' names, contact details, dates of birth, travel dates, routes, booking references, seats and assistance requests; it says payment data, passports and passwords were not affected and has notified affected customers, without giving a number.",
+   "source": "DH / Belga (AFP)",
+   "source_url": "https://www.dhnet.be/dernieres-depeches/2026/12/20/eurostar-cible-dune-cyberattaque-via-lapplication-dun-fournisseur-BAGOKO5GLNCQNPI463V2ZNH4FM/"
+  },
+  {
+   "id": "I385",
+   "date": "2026-12-20",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "E.Leclerc (loyalty card programme)",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "France's largest retail group confirmed a cyberattack detected on 18 Dec that may have exposed loyalty-card holders' names, postal addresses, emails and phone numbers; bank details and passwords were not accessed. It has not said how many cardholders are affected and is notifying the CNIL.",
+   "source": "DH / Belga (AFP)",
+   "source_url": "https://www.dhnet.be/dernieres-depeches/2026/12/20/france-le-principal-groupe-de-distribution-cible-par-une-cyberattaque-XH4HMMXPFVDLHJ24K2QNF3NRTY/"
+  },
+  {
+   "id": "I386",
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Cdiscount",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The online retailer emailed a small share of customers after an external malicious act captured names, dates of birth, addresses and passwords entered on its site; it says its systems were not intruded, bank details were unaffected, passwords were reset and it will file a complaint.",
+   "source": "DH / Belga (AFP)",
+   "source_url": "https://www.dhnet.be/dernieres-depeches/2026/12/16/cdiscount-victime-dune-cyberattaque-les-donnees-bancaires-des-clients-non-compromises-RNNM6CF6UZC4HLKJK2MZCVQHTY/"
   }
  ],
  "ransomware_monthly": [
@@ -8123,7 +8207,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "22 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "22 Dec 2026 (late afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
