@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:24:25Z",
+ "updated": "2026-12-22T16:16:37Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -8107,6 +8107,69 @@
    "summary": "The online retailer emailed a small share of customers after an external malicious act captured names, dates of birth, addresses and passwords entered on its site; it says its systems were not intruded, bank details were unaffected, passwords were reset and it will file a complaint.",
    "source": "DH / Belga (AFP)",
    "source_url": "https://www.dhnet.be/dernieres-depeches/2026/12/16/cdiscount-victime-dune-cyberattaque-les-donnees-bancaires-des-clients-non-compromises-RNNM6CF6UZC4HLKJK2MZCVQHTY/"
+  },
+  {
+   "id": "I387",
+   "date": "2026-12-18",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Belgian Federal Public Service Finance (tax authority)",
+   "country": "Belgium",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.6,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Belgium's finance ministry said attackers copied data on about 600,000 people, mainly names and postcodes, with addresses and IBANs in some pre-2020 files; it says the data alone cannot unlock bank or itsme access. Any link to the October MyMinfin attack is unconfirmed.",
+   "source": "Anadolu Agency",
+   "source_url": "https://www.aa.com.tr/en/europe/data-of-600-000-belgians-stolen-in-cyberattack-on-federal-finance-department/4164125"
+  },
+  {
+   "id": "I388",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Ardian",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Finance & crypto",
+   "attack_type": "Ransomware & extortion",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "WhiteArmor",
+   "actor_category": "Criminal / extortion group",
+   "state_nexus": "None",
+   "summary": "The Paris investment firm confirmed a major cybersecurity incident on internal systems that left its Trustview platform unavailable, after the WhiteArmor group claimed over 500 GB of data including emails and KYC files and demanded US$10M in crypto (claims unverified).",
+   "source": "Reuters via Euronext",
+   "source_url": "https://live.euronext.com/en/financial-news/french-investment-manager-ardian-hit-major-cybersecurity-incident"
+  },
+  {
+   "id": "I389",
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "CSG Forte (payments unit of CSG)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Finance & crypto",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The payment processor said it was responding to a security incident that from 17 Dec degraded most of its services, disrupting bill payments for internet and TV providers, equipment activations and local government payment portals; cause and data impact were not disclosed.",
+   "source": "My Valley News",
+   "source_url": "https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/"
   }
  ],
  "ransomware_monthly": [
@@ -8207,7 +8270,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "22 Dec 2026 (late afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "23 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
