@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:12:49Z",
+ "updated": "2026-12-27T04:17:01Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -9451,6 +9451,27 @@
    "summary": "The AI middleware start-up took its dashboard and API offline around 20 Dec after attackers exploited its custom provider integration, abused over-broad service permissions and a compromised GitHub token, copied the production database and decrypted customers' stored third-party AI API keys. It told users to revoke every stored key and said it will shut down permanently.",
    "source": "The Hacker News",
    "source_url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+  },
+  {
+   "id": "I451",
+   "date": "2026-12-19",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "GLS Spain (General Logistics Systems Spain)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The parcel carrier texted people on 18 and 19 Dec that a third party had accessed its business shipping extranet and extracted names, postal and email addresses and phone numbers of some suppliers and parcel recipients, in the middle of the Christmas delivery peak; it has not given a count.",
+   "source": "Maldita.es",
+   "source_url": "https://maldita.es/desinfo/20261221/gls-spain-ha-detectado-un-acceso-no-autorizado-que-extrajo-datos-de-algunos-proveedores-y-destinatarios/"
   }
  ],
  "ransomware_monthly": [
@@ -9551,7 +9572,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "27 Dec 2026 (just after midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "27 Dec 2026 (around midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
