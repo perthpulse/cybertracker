@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:02:00Z",
+ "updated": "2026-12-28T04:10:55Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2623,7 +2623,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo.",
+   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Surf Dive 'n Ski, Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo.",
    "source": "BleepingComputer",
    "source_url": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
   },
@@ -3526,7 +3526,7 @@
    "actor": "Unknown",
    "actor_category": "Criminal / extortion group",
    "state_nexus": "None",
-   "summary": "Intruders planted malware across a virtual-desktop service used by forex traders, putting ~26,700 customer servers at risk; GMO shut it down, refused a ~¥8bn extortion demand and is compensating 26,000+ unauthorized trades.",
+   "summary": "Intruders planted malware across a virtual-desktop service used by forex traders, putting ~26,700 customer servers at risk; GMO shut it down, refused a ~¥8bn extortion demand and is compensating 26,000+ unauthorized trades. GMO later said the Desktop Cloud service was shut down for good on 24 Dec and that customer data on it could not be returned.",
    "source": "AP (via News4JAX)",
    "source_url": "https://www.news4jax.com/business/2026/11/02/japanese-online-service-company-gmo-apologizes-for-security-breaches-and-promises-compensation/"
   },
@@ -9724,6 +9724,90 @@
    "summary": "HelloFresh said that on 21 Dec it found unauthorised actors had used AI-powered methods to access some customer information across all its brands, possibly names, order details, emails, phone numbers and mailing and billing addresses; passwords and full payment details were not exposed. Customers are being notified (including in Canada and France); the number affected was not given.",
    "source": "Global News",
    "source_url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/"
+  },
+  {
+   "id": "I464",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Zurich Life Insurance Japan (チューリッヒ生命)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 1.5,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The insurer disclosed unauthorised access that may have exposed up to 1.5 million records of customers and agents, including former policyholders and people who only requested brochures; its customer MyPage was suspended.",
+   "source": "ITmedia NEWS",
+   "source_url": "https://www.itmedia.co.jp/news/article/2612/25/2000004408/"
+  },
+  {
+   "id": "I465",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Benesse Corporation (all digital services)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Education",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "After detecting unauthorised access, the education company suspended all of its digital services for individual customers and for schools while it investigated.",
+   "source": "TechnoEdge",
+   "source_url": "https://www.techno-edge.net/article/2026/12/25/6168.html"
+  },
+  {
+   "id": "I466",
+   "date": "2026-12-21",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "en Corporation (エン, job-site operator development environment)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.22,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Intruders reached a development environment of the job-site operator that held copies of production data, exposing about 220,000 people's personal records and information on 1,722 client companies from older services; the firm said it will stop using production data in development.",
+   "source": "@IT (ITmedia)",
+   "source_url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/21/news018.html"
+  },
+  {
+   "id": "I467",
+   "date": "2026-12-28",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "ITOCHU Techno-Solutions (StageCrew cloud service)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Stolen or exposed credentials",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "CTC confirmed unauthorised access to its StageCrew cloud service in which credential information was leaked, possibly affecting trial customers, and took the service offline.",
+   "source": "ScanNetSecurity",
+   "source_url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57175.html"
   }
  ],
  "ransomware_monthly": [
@@ -9824,7 +9908,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "28 Dec 2026 (around 9am AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "28 Dec 2026 (around 12pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
