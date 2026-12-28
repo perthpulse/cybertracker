@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:11:50Z",
+ "updated": "2026-12-28T13:06:13Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -9976,6 +9976,48 @@
    "summary": "Compromised third-party QuickFetch scripts loaded on checkout pages let attackers steal payment card data from customers of Barnes & Noble and DigiCert.",
    "source": "MaxwellCTI",
    "source_url": "https://intel.maxwellcti.com/stories/s-20261224-789d/"
+  },
+  {
+   "id": "I476",
+   "date": "2026-12-23",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "NonStop Gym (Swiss fitness chain)",
+   "country": "Switzerland",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Swiss gym chain, which first announced a cybersecurity incident on 18 Dec, emailed members on 23 Dec that customers' names and first names may have been stolen; it says the incident is contained. No count was given.",
+   "source": "Blick",
+   "source_url": "https://www.blick.ch/fr/suisse/nonstop-gym-des-noms-de-clients-pourraient-avoir-ete-voles/0jtzq0g"
+  },
+  {
+   "id": "I477",
+   "date": "2026-12-23",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "OPSWAT (MetaDefender Cloud)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Low",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The security vendor disclosed an incident involving its MetaDefender Cloud platform, detected and contained on 17 Dec, that it says was limited to a small number of customers, who were notified directly; the data involved is still being assessed.",
+   "source": "OPSWAT statement",
+   "source_url": "https://www.opswat.com/blog/cybersecurity-incident-december-17th-2026"
   }
  ],
  "ransomware_monthly": [
@@ -10076,7 +10118,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "28 Dec 2026 (around 3pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "28 Dec 2026 (around 9pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
