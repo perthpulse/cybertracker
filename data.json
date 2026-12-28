@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:13:18Z",
+ "updated": "2026-12-28T01:02:00Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -9682,6 +9682,48 @@
    "summary": "Dominios.pt said a cyberattack let intruders extract customer data including names, emails, addresses, phone numbers, company names and support-ticket attachments since 21 Oct; it reset all customer passwords, reported to Portugal's CNPD and warned of phishing.",
    "source": "Mixvale",
    "source_url": "https://www.mixvale.com.br/2026/12/22/ciberataque-a-dominios-pt-expoe-dados-e-gera-alerta-de-phishing/"
+  },
+  {
+   "id": "I462",
+   "date": "2026-12-22",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "United States Postal Service (USPS)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "The Cabal (claimed)",
+   "actor_category": "Criminal / extortion group",
+   "state_nexus": "None",
+   "summary": "USPS confirmed a cybersecurity incident that it says was contained and remediated, with mail operations unaffected over the holidays, after the extortion group The Cabal claimed to have stolen customer records, employee directories, payment records and about 5,700 plaintext credentials. USPS has not confirmed what data was taken.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft"
+  },
+  {
+   "id": "I463",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "HelloFresh Group (all meal-kit brands)",
+   "country": "Germany",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "HelloFresh said that on 21 Dec it found unauthorised actors had used AI-powered methods to access some customer information across all its brands, possibly names, order details, emails, phone numbers and mailing and billing addresses; passwords and full payment details were not exposed. Customers are being notified (including in Canada and France); the number affected was not given.",
+   "source": "Global News",
+   "source_url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/"
   }
  ],
  "ransomware_monthly": [
@@ -9782,7 +9824,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "28 Dec 2026 (around midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "28 Dec 2026 (around 9am AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
