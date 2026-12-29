@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:12:03Z",
+ "updated": "2026-12-29T10:08:38Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10438,6 +10438,27 @@
    "summary": "Attackers hit a smart civil-service demo service and a smart-village broadcast administration system run by Kakao subsidiary DK Techin; the impact has not been disclosed.",
    "source": "Electronic Times",
    "source_url": "https://www.etnews.com/20261227000066"
+  },
+  {
+   "id": "I498",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "New Zealand Police (externally provided intelligence system)",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "NZ Police said suspicious activity found on Christmas Eve on one of its externally provided systems (reported as the RIOD operational intelligence platform) led the vendor and the National Cyber Security Centre to shut it down; attackers retrieved some information before containment, and core operational systems were not affected.",
+   "source": "1News",
+   "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
   }
  ],
  "ransomware_monthly": [
@@ -10538,7 +10559,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "29 Dec 2026 (around 3pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "29 Dec 2026 (around 6pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
