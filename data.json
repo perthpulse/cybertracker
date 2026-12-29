@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:14:12Z",
+ "updated": "2026-12-29T01:11:16Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2623,7 +2623,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Surf Dive 'n Ski, Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo.",
+   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Surf Dive 'n Ski, Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo. IKEA Switzerland said on 22 Dec that about 723,000 Swiss customers were affected by the breach at its service provider.",
    "source": "BleepingComputer",
    "source_url": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
   },
@@ -9007,7 +9007,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "An attacker used stolen login credentials to access the JFA Passport app on 17 Oct, briefly suspending services; JFA's fourth report on 9 Dec said it could not rule out a leak of data on about 2.5 million JFA ID members, including names, birth dates, qualification records and membership-card face photos.",
+   "summary": "An attacker used stolen login credentials to access the JFA Passport app on 17 Oct, briefly suspending services; JFA's fourth report on 9 Dec said it could not rule out a leak of data on about 2.5 million JFA ID members, including names, birth dates, qualification records and membership-card face photos. On 29 Dec JFA reported unauthorised access to several other JFA-run services as well.",
    "source": "Japan Football Association statement",
    "source_url": "https://www.jfa.jp/news/00037132/"
   },
@@ -10144,6 +10144,69 @@
    "summary": "Online hardware retailer NextHS reported an intrusion between 13 and 21 December in which customer contact details and encrypted passwords were stolen; the number of accounts was not established.",
    "source": "Webnews.it",
    "source_url": "https://www.webnews.it/nexths-hackerata-password-rubate/"
+  },
+  {
+   "id": "I484",
+   "date": "2026-12-22",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Dicker Data (Microsoft CSP partner environments)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Supply chain compromise",
+   "vector": "Stolen or exposed credentials",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The ASX-listed IT distributor said an intruder used stolen credentials and abused Microsoft Temporary Access Passes to get into the environments it uses to administer partners' Microsoft cloud services on 19–20 Dec, creating admin accounts and resetting passwords in partner tenancies. Around 57–62 tenancies at about 50 partners were targeted; it says its own systems were unaffected and no data theft has been found so far.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data"
+  },
+  {
+   "id": "I485",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Coinbase (corporate funds)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Finance & crypto",
+   "attack_type": "Crypto & funds theft",
+   "vector": "Software vulnerability",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Coinbase confirmed attackers exploited a deposit-processing bug on Christmas Day to take what it called a small amount of corporate cash; on-chain researchers tallied roughly US$80–86M in suspicious withdrawals across about 40 wallets, though Coinbase has not given a figure. It says no customer funds were affected, the bug is patched and it is pursuing those responsible.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals"
+  },
+  {
+   "id": "I486",
+   "date": "2026-12-18",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "NTT West (university certificate-issuance service)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Telecom",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.12,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unauthorised access to NTT West's service that lets students print university certificates at convenience stores leaked transcripts and other certificates of about 120,000 people at nine universities; the service has been suspended since 10 Dec. NTT West said other universities may also have been targeted and issued a third report on 29 Dec.",
+   "source": "ITmedia",
+   "source_url": "https://www.itmedia.co.jp/news/article/2612/21/2000004247/"
   }
  ],
  "ransomware_monthly": [
@@ -10244,7 +10307,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "29 Dec 2026 (around 3am AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "29 Dec 2026 (around 9am AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
