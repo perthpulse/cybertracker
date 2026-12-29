@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T16:12:21Z",
+ "updated": "2026-12-29T19:06:54Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10543,6 +10543,48 @@
    "summary": "Blackboard took its distance-learning platform offline worldwide on 26 Dec, citing a security incident; its status page said a limited number of customers were affected, and it has not said whether data was exposed. Restoration was not expected before the evening of 27 Dec.",
    "source": "Blackboard statement",
    "source_url": "https://status.blackboard.com/incidents/c35ypdd8l8zq"
+  },
+  {
+   "id": "I503",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Busan Transportation Corporation (Busan Metro mobile app)",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Busan subway operator said outsiders gained unauthorised access to its website and Busan Metro app on 23 Dec, with signs that app users' data leaked; names, birth dates, IDs, phone numbers, emails, identity-verification codes and passwords may be involved. It isolated the network and has not yet said how many users are affected.",
+   "source": "Newsis",
+   "source_url": "https://www.newsis.com/view/NISX20261224_0003923785"
+  },
+  {
+   "id": "I504",
+   "date": "2026-12-27",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Samsung Electronics (semiconductor division, via chip supplier)",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Supply chain compromise",
+   "vector": "Third-party / supplier",
+   "severity": "Low",
+   "records_m": 0.0016,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Hackers broke into an unnamed Samsung chip supplier's source-code repository, took credentials for Samsung systems and copied files from a business cloud store, exposing about 1,600 records, mostly employee names and phone numbers. Samsung reported it to the privacy regulator, which opened an investigation on 23 Dec.",
+   "source": "Newsis",
+   "source_url": "https://www.newsis.com/view/NISX20261227_0003924981"
   }
  ],
  "ransomware_monthly": [
@@ -10643,7 +10685,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "30 Dec 2026 (around midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "30 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
