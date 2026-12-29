@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:12:11Z",
+ "updated": "2026-12-29T16:12:21Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -9364,7 +9364,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "A cyber event at the Florida health system, which runs 28 hospitals and 15 freestanding ERs, took down several electronic systems and phone lines; staff described computer-dependent work as shut down. Patients were told to keep appointments and bring paper imaging orders while systems are restored.",
+   "summary": "A cyber event at the Florida health system, which runs 28 hospitals and 15 freestanding ERs, took down several electronic systems and phone lines; staff described computer-dependent work as shut down. Patients were told to keep appointments and bring paper imaging orders while systems are restored. On 26 Dec Orlando Health described the incident as limited, without saying whether patient data was exposed.",
    "source": "Chief Healthcare Executive",
    "source_url": "https://chiefhealthcareexecutive.com/view/orlando-health-wrestles-with-cyberattack"
   },
@@ -10459,6 +10459,90 @@
    "summary": "NZ Police said suspicious activity found on Christmas Eve on one of its externally provided systems (reported as the RIOD operational intelligence platform) led the vendor and the National Cyber Security Centre to shut it down; attackers retrieved some information before containment, and core operational systems were not affected.",
    "source": "1News",
    "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
+  },
+  {
+   "id": "I499",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Snappi (Greek digital bank)",
+   "country": "Greece",
+   "region": "Europe",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.020737,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Greek neobank Snappi said a cyberattack on 24 Dec may have exposed personal data of 20,737 customers, including names, tax IDs, contact details and account, transaction, loan or card data, and in some cases ID or passport numbers; it says passwords, PINs and full card numbers were not exposed.",
+   "source": "Snappi statement",
+   "source_url": "https://www.snappibank.com/en/blog/snappi-announcement-regarding-data-security-incident/"
+  },
+  {
+   "id": "I500",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "DIAS Interbanking Systems",
+   "country": "Greece",
+   "region": "Europe",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Greece's interbank payments operator said it detected an attack on 21 Dec that it described as using AI tools, and admitted a small-scale leak of names, mobile numbers, tax (VAT) numbers and IBANs without giving a count; payments, including IRIS instant transfers, were not affected.",
+   "source": "OT (Oikonomikos Taxydromos)",
+   "source_url": "https://www.ot.gr/2026/12/24/texnologia/kyvernoepithesi-xtypisan-kai-ti-dias-ti-symvainei-me-tis-diatrapezikes-synallages"
+  },
+  {
+   "id": "I501",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Sklavenitis (supermarket chain, online store)",
+   "country": "Greece",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Greece's largest supermarket chain emailed customers that names, phone numbers and email addresses from its online store were seen by third parties after an attack on 24 Dec, and took the site down; card details and passwords were not affected. It came six days after a separate attack exposed data of about 700 employees.",
+   "source": "CNN Greece",
+   "source_url": "https://www.cnn.gr/ellada/story/569094/deyteri-kyvernoepithesi-ston-sklaveniti-mesa-se-eksi-imeres-poia-stoixeia-ektethikan"
+  },
+  {
+   "id": "I502",
+   "date": "2026-12-26",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Blackboard (online learning platform)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Education",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Blackboard took its distance-learning platform offline worldwide on 26 Dec, citing a security incident; its status page said a limited number of customers were affected, and it has not said whether data was exposed. Restoration was not expected before the evening of 27 Dec.",
+   "source": "Blackboard statement",
+   "source_url": "https://status.blackboard.com/incidents/c35ypdd8l8zq"
   }
  ],
  "ransomware_monthly": [
@@ -10559,7 +10643,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "29 Dec 2026 (around 9pm AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "30 Dec 2026 (around midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
