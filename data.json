@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:10:59Z",
+ "updated": "2026-12-30T16:11:41Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10963,6 +10963,48 @@
    "summary": "New Zealand's largest telco said unauthorised parties accessed personal data of about 85,000 customers (names, emails, phone numbers and account numbers, plus addresses for about 2,000) after suspicious activity was found on 26 Dec; it temporarily shut the Spark and Skinny websites and is notifying customers.",
    "source": "NZ Herald",
    "source_url": "https://www.nzherald.co.nz/nz/spark-data-breach-exposes-personal-information-of-about-85000-customers/P6VN4HRXRNB35PA7BKPS5FECBU/"
+  },
+  {
+   "id": "I523",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Iberia (lost-baggage management system)",
+   "country": "Spain",
+   "region": "Europe",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Spanish airline warned customers on 25 Dec that attackers had broken into the system it uses to handle lost and delayed luggage claims and exposed passengers' personal details, and urged them to watch for follow-on fraud and phishing. It has not said how many people are affected.",
+   "source": "Euronews",
+   "source_url": "https://es.euronews.com/2026/12/25/ciberataque-sistema-equipajes-iberia-expone-datos-personales-dispara-alerta-fraudes"
+  },
+  {
+   "id": "I524",
+   "date": "2026-12-27",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Darrois Villey Maillot Brochier (Paris business law firm)",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Technology",
+   "attack_type": "Ransomware & extortion",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Criminal / extortion group",
+   "state_nexus": "None",
+   "summary": "The prominent Paris business law firm confirmed to AFP a cybersecurity incident, filed a complaint and is contacting clients; the Paris prosecutor opened an investigation. Unnamed criminals claimed on 24 Dec to have taken about 991 GB of confidential legal, financial and commercial documents and threatened to publish them.",
+   "source": "La Libre (Belga/AFP)",
+   "source_url": "https://www.lalibre.be/dernieres-depeches/2026/12/27/france-un-prestigieux-cabinet-davocats-daffaires-victime-dune-cyberattaque-TURRWJ364VCX5PLC2KQHHLPOVA/"
   }
  ],
  "ransomware_monthly": [
@@ -11063,7 +11105,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "30 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (just after midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
