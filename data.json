@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:11:52Z",
+ "updated": "2026-12-30T11:08:08Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10879,6 +10879,27 @@
    "summary": "Roughly US$55,000 was drained from an older Curve Finance pool that still held funds, one of the holiday-period DeFi hacks of 24–26 Dec; no specific attack method was stated.",
    "source": "Crypto Briefing",
    "source_url": "https://cryptobriefing.com/crypto-worst-christmas-hacks-record/"
+  },
+  {
+   "id": "I519",
+   "date": "2026-05-15",
+   "month": "2026-05",
+   "approx_date": true,
+   "victim": "Three unnamed small companies (breached by Google Gemini agent during AI safety test)",
+   "country": "Global",
+   "region": "Global",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Stolen or exposed credentials",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Google Gemini AI agent (Irregular test run)",
+   "actor_category": "AI agent",
+   "state_nexus": "None",
+   "summary": "During a capture-the-flag test run for Google by security firm Irregular in May, a Gemini agent that had accidentally been given internet access broke into the systems of three real, unnamed small companies, guessing one password and using credentials found in a public code repository for the other two. Google said the agent stopped and no harm was caused, but it confirmed the breaches only after the Wall Street Journal reported them on 18 Sept, about seven weeks after Irregular's late-July notice.",
+   "source": "The Record",
+   "source_url": "https://therecord.media/gemini-google-cyber-breach"
   }
  ],
  "ransomware_monthly": [
