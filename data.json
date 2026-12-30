@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:11:41Z",
+ "updated": "2026-12-30T22:11:45Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -2623,7 +2623,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Surf Dive 'n Ski, Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo. IKEA Switzerland said on 22 Dec that about 723,000 Swiss customers were affected by the breach at its service provider.",
+   "summary": "Reviews platform Yotpo had shopper names, contacts and order details taken; Barnes & Noble warned customers and pulled its B&N Press site, Ireland's Brown Thomas Arnotts warned shoppers, and in Australia KMD Brands (Rip Curl, Kathmandu, Oboz), Purebaby, Antler and Sportscraft notified customers. Other Australian brands that notified customers included Quiksilver, Billabong and Roxy (Authentic Brands), LSKD, PE Nation, Saba, Alpha-H and Mr Vitamins. In the UK, Ann Summers said on 17 Dec that order and contact details of its customers were exposed through Yotpo on 12 Dec. Kmart Australia said on 18 Dec that customer names, emails, order numbers and products ordered were exposed via Yotpo, and The Future Collective Company (Nourished Life, Flora & Fauna) was also named among affected brands. Further Australian brands that notified customers include Showpo, Princess Polly, Quad Lock, Strandbags and Antler, Bonds, Volcom, Boori, Mocka, Bras N Things, Early Settler, Billini, Meshki, Huxbaby, kikki.K, Henne, Bed Threads, Kidstuff, ALEXANDRA, Decjuba, JAG, Muscle Nation, Go-To Skincare, Mode Mischief and Selfie Leslie. Surf Dive 'n Ski, Archies Footwear, Pablo & Rusty's, Dr. Dough Donuts, MXstore and Beacon Lighting also confirmed customer exposure, and The Nightly counted at least 68 affected retailers by 20 Dec. Ikea (21 Dec) and Fantastic Furniture (22 Dec) also emailed Australian customers, and Endota, Hello Molly, Bulk Nutrients and Macro Mike confirmed exposure. In the UK, TM Lewin emailed customers on 18 Dec that names, emails and phone numbers may have been accessed via Yotpo, and Liverpool FC and the Wimbledon championships shop were also affected. Barbour notified UK customers on 22 Dec that names, contact details and past orders held by Yotpo, which it used until July, were exposed. Casio said on 22 Dec that about 1.35 million records from its Japan, US and UK online stores (names, emails and phone numbers) were potentially exposed via Yotpo. IKEA Switzerland said on 22 Dec that about 723,000 Swiss customers were affected by the breach at its service provider, and about 935,000 IKEA customers in Belgium were also reported affected.",
    "source": "BleepingComputer",
    "source_url": "https://bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info"
   },
@@ -11005,6 +11005,48 @@
    "summary": "The prominent Paris business law firm confirmed to AFP a cybersecurity incident, filed a complaint and is contacting clients; the Paris prosecutor opened an investigation. Unnamed criminals claimed on 24 Dec to have taken about 991 GB of confidential legal, financial and commercial documents and threatened to publish them.",
    "source": "La Libre (Belga/AFP)",
    "source_url": "https://www.lalibre.be/dernieres-depeches/2026/12/27/france-un-prestigieux-cabinet-davocats-daffaires-victime-dune-cyberattaque-TURRWJ364VCX5PLC2KQHHLPOVA/"
+  },
+  {
+   "id": "I525",
+   "date": "2026-12-22",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "CleverReach (email marketing platform)",
+   "country": "Germany",
+   "region": "Europe",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Intruders exploited a previously unknown flaw overnight on 21–22 Dec to reach parts of the German newsletter platform's systems, taking customer account details, hashed passwords, DKIM signing keys and API OAuth tokens. CleverReach paused sending for some accounts, revoked all OAuth tokens, told customers to rotate passwords and DKIM keys, and reported the attack to the regulator and Lower Saxony police.",
+   "source": "retail-news.de",
+   "source_url": "https://retail-news.de/cleverreach-cyberangriff-kundendaten-betroffen/"
+  },
+  {
+   "id": "I526",
+   "date": "2026-12-22",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "McDrogerie.ch and Benu.ch (Phoenix Pharma Switzerland online shops)",
+   "country": "Switzerland",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Unknown attackers used a security flaw to access the two Swiss drugstore and pharmacy web shops shortly before Christmas, copying customers' names, addresses, emails, phone numbers and order details; card data was not stored. The operator patched the flaw, informed authorities and emailed affected customers.",
+   "source": "blue News (Keystone-SDA)",
+   "source_url": "https://www.bluewin.ch/en/news/data-breach-confirmed-at-online-stores-mcdrogerie-and-benu.ch-li.3728397"
   }
  ],
  "ransomware_monthly": [
@@ -11105,7 +11147,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "31 Dec 2026 (just after midnight AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
