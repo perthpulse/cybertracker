@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:13:10Z",
+ "updated": "2026-12-30T13:10:59Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10921,6 +10921,48 @@
    "summary": "An attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment on 24–25 Dec and copied code from versions of the Gemini 4 Hydrogen and Gemini 4 Carbon models. Google disclosed it on 29 Dec, and Alphabet filed an 8-K under Item 1.05 (material cybersecurity incidents); it says it saw no model tampering, insider involvement or access to customer, user or training data, and is working with law enforcement. Google did not address whether model weights were taken; torrents claiming to hold the weights circulated online but have not been verified.",
    "source": "Google statement; Alphabet 8-K",
    "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+  },
+  {
+   "id": "I521",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Springer Nature (Nature, Springer Nature Link, BioMed Central)",
+   "country": "Germany",
+   "region": "Europe",
+   "sector": "Technology",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The academic publisher detected a cyberattack on Christmas Eve and took systems offline, knocking out Nature, Springer Nature Link, BioMed Central and its article-processing platform, with a phased restoration planned. It said there was no evidence research records or customer data were affected; no group has claimed the attack.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack"
+  },
+  {
+   "id": "I522",
+   "date": "2026-12-28",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Spark New Zealand (Spark and Skinny websites)",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Telecom",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.085,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "New Zealand's largest telco said unauthorised parties accessed personal data of about 85,000 customers (names, emails, phone numbers and account numbers, plus addresses for about 2,000) after suspicious activity was found on 26 Dec; it temporarily shut the Spark and Skinny websites and is notifying customers.",
+   "source": "NZ Herald",
+   "source_url": "https://www.nzherald.co.nz/nz/spark-data-breach-exposes-personal-information-of-about-85000-customers/P6VN4HRXRNB35PA7BKPS5FECBU/"
   }
  ],
  "ransomware_monthly": [
