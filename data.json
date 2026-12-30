@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:06:59Z",
+ "updated": "2026-12-30T10:11:52Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10816,6 +10816,69 @@
    "summary": "Holiday-rental operator HHD informed Interhome customers of a 20 Dec breach exposing contact details, stay dates, addresses, invoice copies, payment confirmations and in some cases travel documents; the number affected is still under investigation.",
    "source": "blue News",
    "source_url": "https://www.bluewin.ch/fr/infos/economie/la-liste-des-entreprises-pirat-es-s-allonge-li.3725597"
+  },
+  {
+   "id": "I516",
+   "date": "2026-12-27",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Fédération Wallonie-Bruxelles (French Community government IT systems)",
+   "country": "Belgium",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The government of Belgium's French-speaking Community announced a major cybersecurity incident affecting its IT systems on 27 Dec, disrupting some of its services; the cause and any data impact had not been disclosed.",
+   "source": "La Libre (Belga)",
+   "source_url": "https://lalibre.be/dernieres-depeches/2026/12/27/la-federation-wallonie-bruxelles-touchee-par-un-incident-majeur-de-cybersecurite-FQ5N7QRHNBGVTA4QOF55PAH34A"
+  },
+  {
+   "id": "I517",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "o2 DEX",
+   "country": "Global",
+   "region": "Global",
+   "sector": "Finance & crypto",
+   "attack_type": "Crypto & funds theft",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": 0.497,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The decentralised exchange lost about US$497,000 in an exploit during the 24–26 Dec run of holiday DeFi hacks; the attack method was not disclosed.",
+   "source": "Crypto Briefing",
+   "source_url": "https://cryptobriefing.com/crypto-worst-christmas-hacks-record/"
+  },
+  {
+   "id": "I518",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Curve Finance (legacy pool)",
+   "country": "Global",
+   "region": "Global",
+   "sector": "Finance & crypto",
+   "attack_type": "Crypto & funds theft",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": 0.055,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Roughly US$55,000 was drained from an older Curve Finance pool that still held funds, one of the holiday-period DeFi hacks of 24–26 Dec; no specific attack method was stated.",
+   "source": "Crypto Briefing",
+   "source_url": "https://cryptobriefing.com/crypto-worst-christmas-hacks-record/"
   }
  ],
  "ransomware_monthly": [
@@ -10916,7 +10979,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "30 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "30 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
