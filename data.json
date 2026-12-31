@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:06:39Z",
+ "updated": "2026-12-31T04:05:49Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11068,6 +11068,27 @@
    "summary": "Electrolux found on Christmas Day that a malicious script on five Australian spare-parts and accessories web stores had been sending shoppers to a fake payment form since 1 Sept, capturing names, contact and postal details and credit card numbers; about 18,000 customers may be affected. The sites were repaired and back online by 26 Dec and customers were told to watch their card statements.",
    "source": "The Nightly",
    "source_url": "https://thenightly.com.au/australia/electrolux-data-breach-credit-card-details-of-18000-westinghouse-aeg-and-beefeater-customers-feared-stolen-c-23343936"
+  },
+  {
+   "id": "I528",
+   "date": "2026-12-21",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Rolex Australia",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Rolex Australia emailed customers on 21 Dec saying their names, phone numbers, postal and email addresses and social media profiles had been exported from its systems; it has not said how many customers are affected or how the data was accessed.",
+   "source": "IBTimes Australia",
+   "source_url": "https://ibtimes.com.au/australia-cyberattacks-stolen-data-scams-1881916"
   }
  ],
  "ransomware_monthly": [
@@ -11168,7 +11189,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "31 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
