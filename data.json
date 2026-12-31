@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:11:45Z",
+ "updated": "2026-12-31T01:06:39Z",
  "about": "2026 Cyber Incident Tracker data. Incidents compiled from public reporting; severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11047,6 +11047,27 @@
    "summary": "Unknown attackers used a security flaw to access the two Swiss drugstore and pharmacy web shops shortly before Christmas, copying customers' names, addresses, emails, phone numbers and order details; card data was not stored. The operator patched the flaw, informed authorities and emailed affected customers.",
    "source": "blue News (Keystone-SDA)",
    "source_url": "https://www.bluewin.ch/en/news/data-breach-confirmed-at-online-stores-mcdrogerie-and-benu.ch-li.3728397"
+  },
+  {
+   "id": "I527",
+   "date": "2026-12-26",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Electrolux Australia (Electrolux, Westinghouse, AEG, BeefEater and Unilux online stores)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": 0.018,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Electrolux found on Christmas Day that a malicious script on five Australian spare-parts and accessories web stores had been sending shoppers to a fake payment form since 1 Sept, capturing names, contact and postal details and credit card numbers; about 18,000 customers may be affected. The sites were repaired and back online by 26 Dec and customers were told to watch their card statements.",
+   "source": "The Nightly",
+   "source_url": "https://thenightly.com.au/australia/electrolux-data-breach-credit-card-details-of-18000-westinghouse-aeg-and-beefeater-customers-feared-stolen-c-23343936"
   }
  ],
  "ransomware_monthly": [
@@ -11147,7 +11168,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "31 Dec 2026 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
