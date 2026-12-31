@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:06:27Z",
+ "updated": "2026-12-31T10:06:24Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11194,6 +11194,111 @@
    "summary": "A cyberattack on 18 Dec at Basware, which sends Engie Belgium's electronic Peppol invoices, made Engie suspend invoice sending to business customers until 24 Dec; Engie says its own systems were not hit and it is still checking whether customer data was involved. Equans Belux was also affected.",
    "source": "Engie Belgium statement",
    "source_url": "https://www.engie.be/fr/professionals/support/faq/facture/basware-securite/"
+  },
+  {
+   "id": "I534",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Kakao Enterprise (Kakao Cloud)",
+   "country": "South Korea",
+   "region": "Asia-Pacific",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Kakao Enterprise said an outside attacker took over an administrator account on Kakao Cloud on the evening of 24 Dec and got into internal systems, exposing users' email IDs, names and passwords (some reportedly decryptable) and possibly cloud access and secret keys. It reset passwords, is revoking keys and reported the leak to KISA; the number of affected customers is still being investigated. It is the third major Korean cloud provider breached this month, after NHN Cloud and Naver Cloud.",
+   "source": "Kyunghyang Shinmun",
+   "source_url": "https://www.khan.co.kr/article/202612291508001"
+  },
+  {
+   "id": "I535",
+   "date": "2026-12-28",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Booster (KiwiSaver provider)",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "KiwiSaver and investment provider Booster said historical customer information was accessed by an unauthorised party; it said no accounts, logins or funds were affected.",
+   "source": "Otago Daily Times (RNZ)",
+   "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
+  },
+  {
+   "id": "I536",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Golf New Zealand",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Golf NZ said its member systems were breached on Christmas Day (found on Boxing Day), with golfers' names, emails, membership numbers, club affiliations, gender and handicaps taken; no birth dates, passwords or payment details were involved.",
+   "source": "Otago Daily Times (RNZ)",
+   "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
+  },
+  {
+   "id": "I537",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Coastguard New Zealand",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Transport",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The volunteer marine rescue charity reported unauthorised access to its supporter database through a third-party email platform; it gave no count of people affected.",
+   "source": "Otago Daily Times (RNZ)",
+   "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
+  },
+  {
+   "id": "I538",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Foodstuffs (New World, PAK'nSAVE, Four Square online shopping)",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "New Zealand's largest grocery co-operative took its online shopping offline after an attempted cyberattack, with no restoration date given; stores and checkouts kept trading and no data breach was reported.",
+   "source": "Otago Daily Times (RNZ)",
+   "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
   }
  ],
  "ransomware_monthly": [
@@ -11294,7 +11399,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "31 Dec 2026 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
@@ -11302,7 +11407,7 @@
   },
   {
    "label": "Scope",
-   "value": "Confirmed, publicly reported incidents. Notable incidents only before 16 Dec 2026; on 16–17 Dec 2026, incidents were added if they affected at least 10,000 people or records, disrupted a hospital, school, council, utility or government body, involved crypto or funds theft of US$1M or more, hit a well-known organisation, or were state-linked; from 18 Dec 2026, smaller confirmed incidents are included as well, and smaller confirmed incidents from Oct–Dec 2026 in Australian and Japanese incident roundups were backfilled. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
+   "value": "Confirmed, publicly reported incidents from the past 12 months; incidents older than 12 months are removed. Notable incidents only before 16 Dec 2026; on 16–17 Dec 2026, incidents were added if they affected at least 10,000 people or records, disrupted a hospital, school, council, utility or government body, involved crypto or funds theft of US$1M or more, hit a well-known organisation, or were state-linked; from 18 Dec 2026, smaller confirmed incidents are included as well, and smaller confirmed incidents from Oct–Dec 2026 in Australian and Japanese incident roundups were backfilled. Unconfirmed leak-site claims are excluded. Approximate dates are set to mid-month where only the month is known."
   }
  ]
 }
