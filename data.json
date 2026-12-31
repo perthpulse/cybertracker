@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:06:24Z",
+ "updated": "2026-12-31T13:06:11Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11299,6 +11299,27 @@
    "summary": "New Zealand's largest grocery co-operative took its online shopping offline after an attempted cyberattack, with no restoration date given; stores and checkouts kept trading and no data breach was reported.",
    "source": "Otago Daily Times (RNZ)",
    "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
+  },
+  {
+   "id": "I539",
+   "date": "2026-12-29",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Shogakukan (小学館, Shogakukan ID and in-house systems)",
+   "country": "Japan",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": 2.28,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Japanese publisher said on 29 Dec that unauthorised access to its in-house systems, including the Shogakukan ID account system, may have leaked the names and email addresses of about 2.28 million people.",
+   "source": "NHK",
+   "source_url": "https://news.web.nhk/newsweb/na/nd-20261229de99318"
   }
  ],
  "ransomware_monthly": [
@@ -11399,7 +11420,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "31 Dec 2026 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "31 Dec 2026 (night AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
