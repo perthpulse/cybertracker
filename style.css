@@ -1,4 +1,4 @@
-/* 2026 Cyber Incident Tracker — "situation room" theme */
+/* Cyber Incident Tracker — "situation room" theme */
 :root {
   --void: #03070d;
   --deck: #07111c;
@@ -282,6 +282,29 @@ tr.Low td:first-child { box-shadow: inset 3px 0 0 var(--low); }
 .foot dl { display: grid; grid-template-columns: max-content minmax(0, 80ch); gap: 6px 16px; margin: 0; }
 .foot dt { color: var(--amber); }
 .foot dd { margin: 0; }
+
+/* ---------- time range switcher and year cut ---------- */
+.range { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--amber-dim); }
+.range button {
+  border: 0; border-left: 1px solid var(--amber-dim); padding: 5px 10px; background: transparent;
+  font: 500 12px/1.2 var(--mono); color: var(--dim);
+}
+.range button:first-child { border-left: 0; }
+.range button:hover { color: var(--amber); background: rgba(255, 176, 0, 0.08); }
+.range button[aria-pressed="true"] { background: var(--amber); color: var(--void); font-weight: 600; }
+.range .now { margin-left: 6px; font-size: 9px; color: var(--ice); vertical-align: 1px; }
+.range button[aria-pressed="true"] .now { color: var(--void); }
+.year-cut-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0 2px;
+  font: 700 15px/1 var(--display); letter-spacing: 0.12em; color: var(--amber);
+}
+.year-cut-item::before, .year-cut-item::after { content: ""; flex: 1; border-top: 1px dashed var(--amber-dim); }
+#t tr.year-row td {
+  padding: 16px 10px 6px; background: transparent; box-shadow: none;
+  font: 700 17px/1 var(--display); letter-spacing: 0.12em; color: var(--amber); border-bottom: 1px solid var(--amber-dim);
+}
+.chart .year-cut { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.8; }
+.chart .year-lab { fill: var(--amber); font: 600 11px var(--mono); }
 
 /* ---------- visitor stats (deliberately quiet) ---------- */
 .stats {

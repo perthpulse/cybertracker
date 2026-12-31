@@ -1,4 +1,5 @@
-// 2026 Cyber Incident Tracker — loads everything from data.json in the perthpulse/cybertracker repo.
+// Cyber Incident Tracker — loads everything from data.json in the perthpulse/cybertracker repo.
+// Shows a rolling 12 months by default, or one calendar year; nothing here is tied to a particular year.
 const DATA_URL = "https://raw.githubusercontent.com/perthpulse/cybertracker/main/data.json";
 const LAND_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json";
 
@@ -33,9 +34,72 @@ const COORDS = {
 const fmtNum = (n) => n.toLocaleString("en-AU", { maximumFractionDigits: 1 });
 const fmtMillions = (m) => (m >= 1000 ? fmtNum(m / 1000) + "B" : fmtNum(m) + "M");
 const monthLabel = (ym) => MONTHS[Number(ym.split("-")[1]) - 1];
-function dateLabel(iso, approx) {
+const monthYear = (ym) => `${monthLabel(ym)} ${ym.slice(0, 4)}`;
+
+// The visitor's own date, as YYYY-MM-DD.
+const localISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const currentYear = () => Number(localISO().slice(0, 4));
+
+// Dates in the current year leave the year off ("2 Jan"); other years show it ("28 Dec 2026").
+function dateLabel(iso, approx, alwaysYear = false) {
   const [y, m, d] = iso.split("-");
-  return approx ? `~${MONTHS[Number(m) - 1]} ${y}` : `${Number(d)} ${MONTHS[Number(m) - 1]}`;
+  if (approx) return `~${MONTHS[Number(m) - 1]} ${y}`;
+  return `${Number(d)} ${MONTHS[Number(m) - 1]}` + (alwaysYear || Number(y) !== currentYear() ? ` ${y}` : "");
+}
+
+// ---------- time range: rolling 12 months (default) or a calendar year ----------
+let RANGE = "12m";
+// First day of the rolling 12 months. Incidents before this are culled from data.json.
+function windowStart(today = localISO()) {
+  const d = new Date(today + "T00:00:00Z");
+  d.setUTCFullYear(d.getUTCFullYear() - 1);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+function rangeInfo() {
+  const today = localISO();
+  if (RANGE === "12m") {
+    const from = windowStart(today);
+    // no upper limit, so an incident dated "tomorrow" in another time zone still shows
+    return { key: "12m", from, to: "9999-12-31", text: "in the past 12 months", today };
+  }
+  const y = Number(RANGE);
+  return { key: RANGE, year: y, from: `${y}-01-01`, to: `${y}-12-31`, text: `in ${y}`, today };
+}
+const inRange = (r, R) => r.date >= R.from && r.date <= R.to;
+const rangeRows = (rows, R = rangeInfo()) => rows.filter((r) => inRange(r, R));
+const viewRows = () => rangeRows(DATA.incidents);
+// Years to offer: every year in the data, plus the current year even before it has incidents.
+function rangeYears() {
+  const ys = new Set(DATA.incidents.map((r) => Number(r.date.slice(0, 4))));
+  ys.add(currentYear());
+  return [...ys].sort((a, b) => b - a);
+}
+// The months a chart should show for the current range, oldest first.
+function rangeMonths(R, rows) {
+  const dataMonths = rows.map((r) => r.month).sort();
+  let start, end;
+  if (R.key === "12m") {
+    start = R.from.slice(0, 7);
+    end = R.today.slice(0, 7);
+  } else {
+    const isCurrent = R.year === currentYear();
+    const ws = windowStart(R.today);
+    start = isCurrent ? `${R.year}-01` : (ws > `${R.year}-01-01` ? ws.slice(0, 7) : `${R.year}-01`);
+    end = isCurrent ? R.today.slice(0, 7) : (dataMonths.at(-1) || `${R.year}-12`);
+  }
+  if (dataMonths.length && dataMonths.at(-1) > end) end = dataMonths.at(-1);
+  const out = [];
+  let [y, m] = start.split("-").map(Number);
+  const [ey, em] = end.split("-").map(Number);
+  while (y < ey || (y === ey && m <= em)) {
+    out.push(`${y}-${String(m).padStart(2, "0")}`);
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out;
 }
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
 function el(tag, attrs = {}, text) {
@@ -89,7 +153,8 @@ let checkFailed = false;
 let NEW_IDS = new Set();      // incidents that appeared in the latest refresh
 let CHANGED_IDS = new Set();  // incidents whose details changed in the latest refresh
 let alertTimer = null;
-const BASE_TITLE = document.title;
+const BASE_TITLE_TEXT = "Cyber Incident Tracker";
+const baseTitle = () => `${BASE_TITLE_TEXT} ${currentYear()}`;
 
 // ---------- clocks ----------
 // The first clock shows the visitor's own local time, labelled with their time-zone city.
@@ -104,8 +169,13 @@ function localZoneLabel() {
     return new Intl.DateTimeFormat("en-AU", { timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName").value;
   } catch (e) { return "Local"; }
 }
+let lastDay = null;
 function tickClocks() {
   const now = new Date();
+  // When the visitor's date changes (midnight, or New Year), redraw for the new date and year.
+  const today = localISO();
+  if (lastDay && today !== lastDay && DATA) drawAll(null, true);
+  lastDay = today;
   const opts = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
   $("clk-local").textContent = now.toLocaleTimeString("en-AU", opts);
   $("clk-utc").textContent = now.toLocaleTimeString("en-AU", { ...opts, timeZone: "UTC" });
@@ -139,15 +209,16 @@ function renderThreat(rows) {
 }
 
 // ---------- readouts (count up once on load) ----------
-function countUp(node, target, fmt, delay = 0, from = 0) {
-  if (REDUCED) { node.textContent = fmt(target); return; }
+function countUp(node, target, fmt, delay = 0, from = 0, instant = false) {
+  if (node._anim) cancelAnimationFrame(node._anim);
+  if (REDUCED || instant) { node.textContent = fmt(target); return; }
   const dur = 1400, t0 = performance.now() + delay;
   const step = (t) => {
     const p = Math.min(1, Math.max(0, (t - t0) / dur));
     node.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(step);
+    if (p < 1) node._anim = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  node._anim = requestAnimationFrame(step);
 }
 function totals(rows) {
   return {
@@ -157,23 +228,30 @@ function totals(rows) {
     loss: rows.reduce((s, r) => s + (r.loss_usd_m || 0), 0),
   };
 }
-function renderReadouts(rows, prev) {
+function renderReadouts(rows, prev, instant = false) {
   const now = totals(rows);
   const from = prev || { total: 0, crit: 0, records: 0, loss: 0 };
   const crit = now.crit;
-  const last = rows.map((r) => r.date).sort().at(-1);
   const delay = prev ? 0 : 1;
-  countUp($("k-total"), now.total, (v) => Math.round(v), 200 * delay, from.total);
-  countUp($("k-critical"), now.crit, (v) => Math.round(v), 350 * delay, from.crit);
-  countUp($("k-records"), now.records, (v) => fmtMillions(v), 500 * delay, from.records);
-  countUp($("k-loss"), now.loss, (v) => "$" + fmtMillions(v), 650 * delay, from.loss);
+  countUp($("k-total"), now.total, (v) => Math.round(v), 200 * delay, from.total, instant);
+  countUp($("k-critical"), now.crit, (v) => Math.round(v), 350 * delay, from.crit, instant);
+  countUp($("k-records"), now.records, (v) => fmtMillions(v), 500 * delay, from.records, instant);
+  countUp($("k-loss"), now.loss, (v) => "$" + fmtMillions(v), 650 * delay, from.loss, instant);
   if (prev) {
     [["k-total", "total"], ["k-critical", "crit"], ["k-records", "records"], ["k-loss", "loss"]].forEach(([id, k]) => {
       if (Math.abs(now[k] - prev[k]) > 1e-9) flash($(id).closest(".readout"));
     });
   }
-  $("k-range").textContent = `1 Jan – ${dateLabel(last)} 2026`;
-  $("k-critical-s").textContent = `${Math.round((crit / rows.length) * 100)}% of all incidents`;
+  const R = rangeInfo();
+  const dates = rows.map((r) => r.date).sort();
+  let d0, d1;
+  if (R.key === "12m") { d0 = R.from; d1 = R.today; }
+  else if (R.year === currentYear()) { d0 = `${R.year}-01-01`; d1 = R.today; }
+  else { const ws = windowStart(R.today); d0 = ws > R.from ? ws : R.from; d1 = R.to; }
+  const sameYear = d0.slice(0, 4) === d1.slice(0, 4);
+  const short = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
+  $("k-range").textContent = sameYear ? `${short(d0)} – ${short(d1)} ${d1.slice(0, 4)}` : `${short(d0)} ${d0.slice(0, 4)} – ${short(d1)} ${d1.slice(0, 4)}`;
+  $("k-critical-s").textContent = rows.length ? `${Math.round((crit / rows.length) * 100)}% of these incidents` : "no incidents yet";
   $("k-loss").title = "US dollars";
 }
 
@@ -409,7 +487,7 @@ function renderMap() {
   clampView();
 
   // markers
-  const groups = groupByCountry(DATA.incidents).sort((a, b) => b.list.length - a.list.length);
+  const groups = groupByCountry(viewRows()).sort((a, b) => b.list.length - a.list.length);
   const scale = Math.max(0.45, Math.min(1.6, W / 900));
   const order = [...groups].sort((a, b) => a.first.localeCompare(b.first));
   const active = $("f-country").value;
@@ -461,7 +539,7 @@ function renderMap() {
   drawBase();
   applyView("none");
 
-  const global = DATA.incidents.filter((r) => !COORDS[r.country]).length;
+  const global = viewRows().filter((r) => !COORDS[r.country]).length;
   const mg = $("map-global");
   mg.textContent = "";
   mg.appendChild(el("b", {}, String(global)));
@@ -481,7 +559,11 @@ function renderIntercepts(rows) {
   const list = $("intercepts");
   list.textContent = "";
   const latest = [...rows].sort(byNewest).slice(0, 14);
+  let prevYear = currentYear();
+  if (!latest.length) list.appendChild(el("li", { class: "intercept dim" }, `No incidents recorded ${rangeInfo().text} yet.`));
   latest.forEach((r) => {
+    const yr = Number(r.date.slice(0, 4));
+    if (yr !== prevYear) { list.appendChild(el("li", { class: "year-cut-item", "aria-label": `Incidents from ${yr}` }, String(yr))); prevYear = yr; }
     const li = el("li", { class: "intercept" });
     const top = el("div", { class: "intercept-top" });
     const tagged = freshTag(r);
@@ -516,17 +598,38 @@ function renderIntercepts(rows) {
 }
 
 // ---------- charts ----------
+// Draws the year boundaries on a chart: a dashed line where a new year starts, and the year
+// under the first month of each year.
+function yearMarks(svg, months, xOf, H, pb, edgeX) {
+  months.forEach((m, i) => {
+    const first = i === 0, newYear = m.endsWith("-01") && i > 0;
+    if (first || newYear) {
+      const lab = svgEl("text", { class: "year-lab", x: xOf(i), y: H - 6, "text-anchor": first && !newYear ? "start" : "middle" });
+      if (first) lab.setAttribute("x", Math.max(2, xOf(i) - 10));
+      lab.textContent = m.slice(0, 4);
+      svg.appendChild(lab);
+    }
+    if (newYear) {
+      const x = edgeX(i);
+      svg.appendChild(svgEl("line", { class: "year-cut", x1: x, x2: x, y1: 4, y2: H - pb + 4 }));
+    }
+  });
+}
+
 function monthsChart() {
   const box = $("c-months");
   box.textContent = "";
-  const W = Math.max(box.clientWidth, 280), H = 210, pb = 22, pt = 16;
+  const W = Math.max(box.clientWidth, 280), H = 226, pb = 36, pt = 16;
+  const R = rangeInfo();
+  const rows = viewRows();
+  const months = rangeMonths(R, rows);
   const byMonth = {};
-  DATA.incidents.forEach((r) => {
-    byMonth[r.month] = byMonth[r.month] || { Critical: 0, High: 0, Medium: 0, Low: 0, total: 0 };
+  months.forEach((m) => (byMonth[m] = { Critical: 0, High: 0, Medium: 0, Low: 0, total: 0 }));
+  rows.forEach((r) => {
+    if (!byMonth[r.month]) return;
     byMonth[r.month][r.severity]++;
     byMonth[r.month].total++;
   });
-  const months = Object.keys(byMonth).sort();
   const max = Math.max(1, ...months.map((m) => byMonth[m].total));
   const bw = W / months.length;
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
@@ -544,22 +647,30 @@ function monthsChart() {
     const v = svgEl("text", { class: "val", x: i * bw + bw / 2, y: y - 4, "text-anchor": "middle" });
     v.textContent = d.total;
     g.appendChild(v);
-    const l = svgEl("text", { x: i * bw + bw / 2, y: H - 6, "text-anchor": "middle" });
+    const l = svgEl("text", { x: i * bw + bw / 2, y: H - pb + 14, "text-anchor": "middle" });
     l.textContent = monthLabel(m);
     g.appendChild(l);
-    g.addEventListener("mousemove", (e) => showTip(e, tipLines(`${monthLabel(m)} 2026`, [`${d.total} incidents`, `${d.Critical} critical, ${d.High} high, ${d.Medium} medium, ${d.Low} low`])));
+    g.appendChild(svgEl("rect", { class: "hit", x: i * bw, y: 0, width: bw, height: H - pb }));
+    const partial = i === 0 && R.key === "12m" && R.from.slice(8) !== "01" ? ` (from ${dateLabel(R.from, false, true)})` : "";
+    g.addEventListener("mousemove", (e) => showTip(e, tipLines(monthYear(m) + partial, [`${d.total} incidents`, `${d.Critical} critical, ${d.High} high, ${d.Medium} medium, ${d.Low} low`])));
     g.addEventListener("mouseleave", hideTip);
     svg.appendChild(g);
   });
+  yearMarks(svg, months, (i) => i * bw + bw / 2, H, pb, (i) => i * bw);
   box.appendChild(svg);
 }
 
 function ransomChart() {
   const box = $("c-ransom");
   box.textContent = "";
-  const rows = DATA.ransomware_monthly;
-  if (!rows.length) return;
-  const W = Math.max(box.clientWidth, 280), H = 210, pb = 22, pt = 20, px = 14;
+  const R = rangeInfo();
+  const startMonth = R.from.slice(0, 7), endMonth = R.to.slice(0, 7);
+  const rows = DATA.ransomware_monthly.filter((r) => r.month >= startMonth && r.month <= endMonth).sort((a, b) => a.month.localeCompare(b.month));
+  if (!rows.length) {
+    box.appendChild(el("p", { class: "dim" }, `No monthly ransomware figures ${R.text} yet.`));
+    return;
+  }
+  const W = Math.max(box.clientWidth, 280), H = 226, pb = 36, pt = 20, px = 14;
   const max = Math.max(...rows.map((r) => r.attacks)) * 1.1;
   const step = (W - 2 * px) / Math.max(1, rows.length - 1);
   const pts = rows.map((r, i) => [px + i * step, H - pb - ((H - pb - pt) * r.attacks) / max]);
@@ -576,7 +687,7 @@ function ransomChart() {
   svg.appendChild(svgEl("path", { class: "line", d: line }));
   rows.forEach((r, i) => {
     const [x, y] = pts[i];
-    const l = svgEl("text", { x, y: H - 6, "text-anchor": "middle" });
+    const l = svgEl("text", { x, y: H - pb + 14, "text-anchor": "middle" });
     l.textContent = monthLabel(r.month);
     svg.appendChild(l);
     svg.appendChild(svgEl("circle", { class: "dot", cx: x, cy: y, r: 3.5 }));
@@ -586,10 +697,11 @@ function ransomChart() {
       svg.appendChild(v);
     }
     const hit = svgEl("rect", { class: "hit", x: x - step / 2, y: 0, width: step, height: H });
-    hit.addEventListener("mousemove", (e) => showTip(e, tipLines(`${monthLabel(r.month)} 2026`, [`${fmtNum(r.attacks)} claimed attacks`, r.cited_in || ""])));
+    hit.addEventListener("mousemove", (e) => showTip(e, tipLines(monthYear(r.month), [`${fmtNum(r.attacks)} claimed attacks`, r.cited_in || ""])));
     hit.addEventListener("mouseleave", hideTip);
     svg.appendChild(hit);
   });
+  yearMarks(svg, rows.map((r) => r.month), (i) => pts[i][0], H, pb, (i) => (pts[i - 1][0] + pts[i][0]) / 2);
   box.appendChild(svg);
 }
 
@@ -621,7 +733,7 @@ function renderCharts() {
   monthsChart();
   ransomChart();
   const bySector = {};
-  DATA.incidents.forEach((r) => (bySector[r.sector] = (bySector[r.sector] || 0) + 1));
+  viewRows().forEach((r) => (bySector[r.sector] = (bySector[r.sector] || 0) + 1));
   hbarChart("c-sector", Object.entries(bySector).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value })), false, "incidents");
   hbarChart("c-groups", [...DATA.ransomware_groups].sort((a, b) => b.claims - a.claims).map((g) => ({ label: g.group, value: g.claims })), true, "victims claimed");
 }
@@ -636,8 +748,9 @@ function fillSelect(id, values) {
 }
 function fillSelects() {
   fillSelect("f-severity", ["Critical", "High", "Medium", "Low"]);
-  fillSelect("f-sector", [...new Set(DATA.incidents.map((r) => r.sector))].sort());
-  fillSelect("f-country", [...new Set(DATA.incidents.map((r) => r.country))].sort());
+  const rows = viewRows();
+  fillSelect("f-sector", [...new Set(rows.map((r) => r.sector))].sort());
+  fillSelect("f-country", [...new Set(rows.map((r) => r.country))].sort());
 }
 
 // "New" / "Updated" tag for incidents from the latest refresh
@@ -655,7 +768,7 @@ function flash(node) {
 function filtered() {
   const q = $("f-search").value.trim().toLowerCase();
   const sev = $("f-severity").value, sec = $("f-sector").value, ctry = $("f-country").value;
-  return DATA.incidents.filter((r) =>
+  return viewRows().filter((r) =>
     (!sev || r.severity === sev) && (!sec || r.sector === sec) && (!ctry || r.country === ctry) &&
     (!q || [r.victim, r.actor, r.summary, r.country, r.attack_type, r.sector].join(" ").toLowerCase().includes(q)));
 }
@@ -668,7 +781,18 @@ function renderTable() {
   });
   const tb = document.querySelector("#t tbody");
   tb.textContent = "";
+  // Year dividers when sorted by date, so the change of year is obvious.
+  let prevYear = sortKey === "date" && !sortAsc ? currentYear() : null;
   rows.slice(0, shown).forEach((r) => {
+    if (sortKey === "date") {
+      const yr = Number(r.date.slice(0, 4));
+      if (yr !== prevYear) {
+        const yrow = el("tr", { class: "year-row" });
+        yrow.appendChild(el("td", { colspan: "8" }, String(yr)));
+        tb.appendChild(yrow);
+        prevYear = yr;
+      }
+    }
     const tr = el("tr", { class: r.severity });
     const tg = freshTag(r);
     if (tg) tr.classList.add("fresh");
@@ -693,10 +817,11 @@ function renderTable() {
   });
   if (!rows.length) {
     const tr = el("tr");
-    tr.appendChild(el("td", { colspan: "8", class: "dim" }, "No incidents match these filters. Clear filters to see all of them."));
+    const anyFilter = ["f-search", "f-severity", "f-sector", "f-country"].some((id) => $(id).value);
+    tr.appendChild(el("td", { colspan: "8", class: "dim" }, anyFilter ? "No incidents match these filters. Clear filters to see all of them." : `No incidents recorded ${rangeInfo().text} yet.`));
     tb.appendChild(tr);
   }
-  $("t-count").textContent = `${rows.length} of ${DATA.incidents.length} incidents`;
+  $("t-count").textContent = `${rows.length} of ${viewRows().length} incidents ${rangeInfo().text}`;
   const more = $("t-more");
   const left = rows.length - shown;
   more.hidden = left <= 0;
@@ -804,7 +929,7 @@ async function checkForUpdates() {
   NEW_IDS = new Set(got.d.incidents.filter((r) => !oldById.has(r.id)).map((r) => r.id));
   CHANGED_IDS = new Set(got.d.incidents.filter((r) => oldById.has(r.id) && oldById.get(r.id) !== JSON.stringify(r)).map((r) => r.id));
   const ransomChanged = JSON.stringify([old.ransomware_monthly, old.ransomware_groups]) !== JSON.stringify([got.d.ransomware_monthly, got.d.ransomware_groups]);
-  const prevTotals = totals(old.incidents);
+  const prevTotals = totals(rangeRows(old.incidents));
 
   lastText = got.text;
   DATA = got.d;
@@ -815,15 +940,45 @@ async function checkForUpdates() {
   if (NEW_IDS.size || CHANGED_IDS.size || ransomChanged) showAlert(ransomChanged);
 }
 
-function drawAll(prevTotals) {
+function renderRange() {
+  const years = rangeYears();
+  if (RANGE !== "12m" && !years.includes(Number(RANGE))) RANGE = "12m";
+  const box = $("range");
+  box.textContent = "";
+  const now = currentYear();
+  const opts = [["12m", "Past 12 months"], ...years.map((y) => [String(y), String(y)])];
+  opts.forEach(([key, label]) => {
+    const b = el("button", { type: "button", "aria-pressed": String(RANGE === key) }, label);
+    if (key === String(now)) {
+      b.appendChild(el("span", { class: "now" }, "now"));
+      b.title = `This year, ${now}`;
+    }
+    b.addEventListener("click", () => setRange(key));
+    box.appendChild(b);
+  });
+  $("title-sub").textContent = `Major hacks, breaches and attacks reported worldwide ${rangeInfo().text}`;
+  if (!/^\(/.test(document.title)) document.title = baseTitle();
+}
+
+function setRange(key) {
+  if (key === RANGE) return;
+  RANGE = key;
+  try { history.replaceState(null, "", key === "12m" ? location.pathname + location.search : "#" + key); } catch (e) { /* file:// */ }
+  shown = PAGE;
+  drawAll(null, true);
+}
+
+function drawAll(prevTotals, rangeChanged = false) {
+  renderRange();
   fillSelects();
-  renderThreat(DATA.incidents);
-  renderIntercepts(DATA.incidents);
+  renderThreat(DATA.incidents);   // always the past 7 days, whatever range is shown
+  renderIntercepts(viewRows());
   renderTable();
   renderMeta();
   renderMap();
   renderCharts();
-  renderReadouts(DATA.incidents, prevTotals);
+  if (rangeChanged) renderReadouts(viewRows(), null, true);
+  else renderReadouts(viewRows(), prevTotals);
 }
 
 function showAlert(ransomChanged) {
@@ -850,14 +1005,14 @@ function showAlert(ransomChanged) {
   box.hidden = false;
   box.classList.remove("leaving");
   flash(box);
-  document.title = n ? `(${n} new) ${BASE_TITLE}` : `(updated) ${BASE_TITLE}`;
+  document.title = n ? `(${n} new) ${baseTitle()}` : `(updated) ${baseTitle()}`;
   clearTimeout(alertTimer);
   alertTimer = setTimeout(() => { if (!document.hidden) hideAlert(); }, 3 * 60 * 1000);
 }
 
 function hideAlert() {
   clearTimeout(alertTimer);
-  document.title = BASE_TITLE;
+  document.title = baseTitle();
   const box = $("alert");
   if (box.hidden) return;
   if (REDUCED) { box.hidden = true; return; }
@@ -909,17 +1064,20 @@ async function load() {
   tickClocks();
   setInterval(tickClocks, 1000);
   setupFullscreen();
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^\d{4}$/.test(h)) RANGE = h;
+  renderRange();
   fillSelects();
 
   renderThreat(DATA.incidents);
-  renderIntercepts(DATA.incidents);
+  renderIntercepts(viewRows());
   renderTable();
   renderMeta();
   // Lay out before measuring for the map and charts
   requestAnimationFrame(() => {
     renderMap();
     renderCharts();
-    renderReadouts(DATA.incidents);
+    renderReadouts(viewRows());
     const boot = $("boot");
     boot.classList.add("done");
     setTimeout(() => boot.remove(), 700);
