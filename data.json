@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:05:36Z",
+ "updated": "2027-01-01T07:06:41Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -1384,7 +1384,7 @@
    "actor": "Unnamed cyber criminals",
    "actor_category": "Criminal / extortion group",
    "state_nexus": "None",
-   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, costing ~A$180M in sales in six days; online shopping to stay down until the New Year. Supplier Inghams flagged an A$10–20M hit. On 17 Dec it won interim NSW Supreme Court orders barring the unknown attackers from publishing, selling or publicising the stolen data. Woolworths New Zealand later said NZ customers' names, contact details, addresses and dates of birth may also have been accessed.",
+   "summary": "Unauthorized access to ~14M customer records; follow-on attack from 8 Dec shut online shopping and disrupted distribution, cutting group sales by about A$1bn between 8 and 30 Dec (A$860M Australian Food, NZ$90M NZ Food, A$80M BIG W); Australian online shopping is expected back before the end of January. Supplier Inghams flagged an A$10–20M hit. On 17 Dec it won interim NSW Supreme Court orders barring the unknown attackers from publishing, selling or publicising the stolen data. Woolworths New Zealand later said NZ customers' names, contact details, addresses and dates of birth may also have been accessed.",
    "source": "The Record; Cybernews",
    "source_url": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms"
   },
@@ -7138,7 +7138,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "Spain's tax agency confirmed unauthorised mass queries between 4 and 9 Dec that abused the autocomplete in its online modelo 289 form to harvest names linked to tax ID numbers; it says returns, bank data and passwords were not reached, closed the form and warned of follow-on phishing.",
+   "summary": "Spain's tax agency confirmed unauthorised mass queries between 4 and 9 Dec that abused the autocomplete in its online modelo 289 form to harvest names linked to tax ID numbers; it says returns, bank data and passwords were not reached, closed the form and warned of follow-on phishing. On 29 Dec it reported a second intrusion into its online Sede Electrónica on 26 Dec, again using valid electronic certificates (apparently of associated collaborators), exposing taxpayers' names, birth dates and fiscal addresses.",
    "source": "Maldita.es",
    "source_url": "https://maldita.es/desinfo/20261218/la-agencia-tributaria-ha-sufrido-un-ciberataque-que-ha-permitido-acceder-a-todos-los-datos-de-los-contribuyentes/"
   },
@@ -9634,10 +9634,10 @@
    "severity": "Medium",
    "records_m": null,
    "loss_usd_m": null,
-   "actor": "Unknown",
-   "actor_category": "Unattributed",
+   "actor": "Brain Cipher (claimed)",
+   "actor_category": "Criminal / extortion group",
    "state_nexus": "None",
-   "summary": "Nice airport's operator confirmed a personal data breach caused by the hack of Isoskèle, a La Poste subsidiary, exposing customers' names, birth dates, contacts and customer references; it said no bank data was involved and notified CNIL and ANSSI.",
+   "summary": "Nice airport's operator confirmed a personal data breach caused by the hack of Isoskèle, a La Poste subsidiary that manages customer data for large firms, exposing customers' names, birth dates, contacts and customer references; it said no bank data was involved and notified CNIL and ANSSI. In late December Canal+ also told subscribers their names, addresses, emails and phone numbers were exposed via Isoskèle; the Brain Cipher group claimed the intrusion, and data tied to other Isoskèle clients such as La Poste, Carrefour, EDF, Dior and Axa may be involved.",
    "source": "Le Monde Informatique",
    "source_url": "https://lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-en-serie-a-noel-de-la-place-beauvau-a-suez-et-totalenergies"
   },
@@ -10918,7 +10918,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "An attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment on 24–25 Dec and copied code from versions of the Gemini 4 Hydrogen and Gemini 4 Carbon models. Google disclosed it on 29 Dec, and Alphabet filed an 8-K under Item 1.05 (material cybersecurity incidents); it says it saw no model tampering, insider involvement or access to customer, user or training data, and is working with law enforcement. Google did not address whether model weights were taken; torrents claiming to hold the weights circulated online but have not been verified.",
+   "summary": "An attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment on 24–25 Dec and copied code from versions of the Gemini 4 Hydrogen and Gemini 4 Carbon models. Google disclosed it on 29 Dec, and Alphabet filed an 8-K under Item 1.05 (material cybersecurity incidents); it says it saw no model tampering, insider involvement or access to customer, user or training data, and is working with law enforcement. Google did not address whether model weights were taken; torrents claiming to hold the weights circulated online but have not been verified. Anthropic reportedly detected and blocked similar intrusion attempts with nothing taken, and congressional committees have asked top AI company CEOs, including Google's, to testify.",
    "source": "Google statement; Alphabet 8-K",
    "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
   },
@@ -11467,6 +11467,48 @@
    "summary": "La Poste Mobile emailed customers after a security incident at Infflux, a supply-chain logistics software provider, exposed names, postal and email addresses, phone numbers and order contents linked to deliveries; it said the incident was contained and the CNIL was informed. Home-linen retailer Linvosges was reportedly also affected via Infflux.",
    "source": "Alloforfait",
    "source_url": "https://alloforfait.fr/actualites/156439-la-poste-mobile-une-fuite-chez-son-prestataire-infflux-expose-les-donnees-de-ses-clients.html"
+  },
+  {
+   "id": "I547",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Kraków city hall (municipal e-services and mKraków app)",
+   "country": "Poland",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Disruptive outage",
+   "vector": "Undisclosed",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A cyberattack on 23–24 Dec knocked out most electronic services of Poland's second-largest city, including document issuance, office payments, email and phone contact and the mKraków app used for parking and transit passes; the city cut its IT from the internet and is checking whether residents' data was stolen. No encryption or attacker has been identified.",
+   "source": "The Record",
+   "source_url": "https://therecord.media/krakow-poland-cyberattack-outages"
+  },
+  {
+   "id": "I548",
+   "date": "2026-12-29",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Monoprix",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The French retail chain (Plesio group, formerly Casino) notified customers of a cyberattack exposing names, postal and email addresses, phone numbers, birth dates and loyalty-account data; it says bank details and passwords were not taken, the incident is contained and CNIL was notified. The number affected was not disclosed.",
+   "source": "Génération NT",
+   "source_url": "https://www.generation-nt.com/actualites/monoprix-cyberattaque-donnees-clients-2086763"
   }
  ],
  "ransomware_monthly": [
@@ -11567,7 +11609,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "1 Jan 2027 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "1 Jan 2027 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
