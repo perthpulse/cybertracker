@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:09:28Z",
+ "updated": "2027-01-01T01:11:48Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11425,6 +11425,27 @@
    "summary": "Attackers abused a zero-day in Galaxy's import worker via uploads from 7 Dec to run code and steal secrets including API and GitHub tokens, database passwords, an AWS key and the GitHub OAuth client secret; Red Hat took the registry offline on 26 Dec after Lava Security reported it. The database held about 38,000 user accounts.",
    "source": "BleepingComputer",
    "source_url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+  },
+  {
+   "id": "I545",
+   "date": "2026-12-25",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "State of Wyoming (ETS and 30+ state agencies)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Government",
+   "attack_type": "Disruptive outage",
+   "vector": "Software vulnerability",
+   "severity": "High",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Wyoming declared a state of emergency after a run of attacks: a 20 Dec wave caused state IT outages and a Christmas Day attack exploiting web server and application flaws stole some personal data of state employees and residents. The governor's website, business filing portals, healthcare and workforce applications and the shared state login were taken offline; officials said some attacks were AI-assisted.",
+   "source": "BleepingComputer",
+   "source_url": "https://bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks"
   }
  ],
  "ransomware_monthly": [
@@ -11525,7 +11546,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "1 Jan 2027 (night AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "1 Jan 2027 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
