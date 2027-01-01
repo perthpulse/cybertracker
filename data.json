@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:06:46Z",
+ "updated": "2027-01-01T16:05:34Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11782,6 +11782,27 @@
    "summary": "The aged-care and retirement-village operator announced on 23 Dec that some residents' personal information was accessed in a cyber incident.",
    "source": "Otago Daily Times",
    "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
+  },
+  {
+   "id": "I562",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "New Zealand Police (externally provided intelligence system)",
+   "country": "New Zealand",
+   "region": "Asia-Pacific",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Third-party / supplier",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Attackers got into an externally provided police system linked to operational intelligence on Christmas Eve and retrieved some information before the vendor and the NCSC contained it; police confirmed it on 27 Dec after RNZ enquiries and say core operational systems were unaffected. On 31 Dec police took the Media Event Publisher and Vetting Portal offline as a precaution after suspicious activity on one of their web servers; what data was taken is still being confirmed.",
+   "source": "1News",
+   "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
   }
  ],
  "ransomware_monthly": [
@@ -11882,7 +11903,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "1 Jan 2027 (night AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "2 Jan 2027 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
