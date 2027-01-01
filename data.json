@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:05:34Z",
+ "updated": "2027-01-01T19:12:32Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11803,6 +11803,27 @@
    "summary": "Attackers got into an externally provided police system linked to operational intelligence on Christmas Eve and retrieved some information before the vendor and the NCSC contained it; police confirmed it on 27 Dec after RNZ enquiries and say core operational systems were unaffected. On 31 Dec police took the Media Event Publisher and Vetting Portal offline as a precaution after suspicious activity on one of their web servers; what data was taken is still being confirmed.",
    "source": "1News",
    "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
+  },
+  {
+   "id": "I563",
+   "date": "2026-12-28",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Supré (Cotton On Group online store)",
+   "country": "Australia",
+   "region": "Asia-Pacific",
+   "sector": "Retail & consumer",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": 0.032,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "A WebRTC-based payment card skimmer planted on the online store of Australian fashion retailer Supré may have stolen card data of more than 32,000 customers, The Hacker News reported on 28 Dec.",
+   "source": "The Hacker News",
+   "source_url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
   }
  ],
  "ransomware_monthly": [
