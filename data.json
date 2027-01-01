@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:06:41Z",
+ "updated": "2027-01-01T10:06:44Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -11509,6 +11509,27 @@
    "summary": "The French retail chain (Plesio group, formerly Casino) notified customers of a cyberattack exposing names, postal and email addresses, phone numbers, birth dates and loyalty-account data; it says bank details and passwords were not taken, the incident is contained and CNIL was notified. The number affected was not disclosed.",
    "source": "Génération NT",
    "source_url": "https://www.generation-nt.com/actualites/monoprix-cyberattaque-donnees-clients-2086763"
+  },
+  {
+   "id": "I549",
+   "date": "2026-12-26",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "City of La Ciotat (municipal website)",
+   "country": "France",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Kezuraa (claimed)",
+   "actor_category": "Criminal / extortion group",
+   "state_nexus": "None",
+   "summary": "The town near Marseille said its website had likely been attacked on Christmas Day after a message from the attacker briefly appeared on it, and warned residents not to open emails from the sender 'Kezuraa'. The attacker claims to have taken about 11 GB, including identity documents and several thousand email addresses and phone numbers; the town has not confirmed what was taken.",
+   "source": "Anadolu Agency (via A News)",
+   "source_url": "https://www.anews.com.tr/europe/2026/12/26/cyberattack-on-french-town-of-la-ciotat-may-have-exposed-personal-data"
   }
  ],
  "ransomware_monthly": [
@@ -11609,7 +11630,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "1 Jan 2027 (afternoon AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "1 Jan 2027 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
