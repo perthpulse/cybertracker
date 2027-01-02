@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:11:44Z",
+ "updated": "2027-01-02T04:05:27Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -10456,7 +10456,7 @@
    "actor": "Unknown",
    "actor_category": "Unattributed",
    "state_nexus": "None",
-   "summary": "NZ Police said suspicious activity found on Christmas Eve on one of its externally provided systems (reported as the RIOD operational intelligence platform) led the vendor and the National Cyber Security Centre to shut it down; attackers retrieved some information before containment, and core operational systems were not affected.",
+   "summary": "Suspicious activity found on Christmas Eve on one of NZ Police's externally provided systems (reported as the RIOD operational intelligence platform) led the vendor and the National Cyber Security Centre to shut it down; attackers retrieved some information before containment, and police confirmed it on 27 Dec, saying core operational systems were unaffected. On 31 Dec police also took the Media Event Publisher and Vetting Portal offline as a precaution after suspicious activity on one of their web servers; what data was taken is still being confirmed.",
    "source": "1News",
    "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
   },
@@ -11784,27 +11784,6 @@
    "source_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s"
   },
   {
-   "id": "I562",
-   "date": "2026-12-24",
-   "month": "2026-12",
-   "approx_date": false,
-   "victim": "New Zealand Police (externally provided intelligence system)",
-   "country": "New Zealand",
-   "region": "Asia-Pacific",
-   "sector": "Government",
-   "attack_type": "Data theft / breach",
-   "vector": "Third-party / supplier",
-   "severity": "Medium",
-   "records_m": null,
-   "loss_usd_m": null,
-   "actor": "Unknown",
-   "actor_category": "Unattributed",
-   "state_nexus": "None",
-   "summary": "Attackers got into an externally provided police system linked to operational intelligence on Christmas Eve and retrieved some information before the vendor and the NCSC contained it; police confirmed it on 27 Dec after RNZ enquiries and say core operational systems were unaffected. On 31 Dec police took the Media Event Publisher and Vetting Portal offline as a precaution after suspicious activity on one of their web servers; what data was taken is still being confirmed.",
-   "source": "1News",
-   "source_url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
-  },
-  {
    "id": "I563",
    "date": "2026-12-28",
    "month": "2026-12",
@@ -12260,7 +12239,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "2 Jan 2027 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "2 Jan 2027 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
