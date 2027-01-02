@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:11:01Z",
+ "updated": "2027-01-02T13:06:18Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -12160,6 +12160,48 @@
    "summary": "Saxony-Anhalt's digital ministry said on 30 Dec that attackers broke into three servers of the state surveying and geoinformation office over Christmas and pulled data, possibly including personal data; the Sachsen-Anhalt Viewer and land-value requests were offline, and the LKA and data protection commissioner were informed.",
    "source": "Volksstimme (dpa)",
    "source_url": "https://www.volksstimme.de/panorama/cyberangriff-auf-landesvermessungsamt-4381937"
+  },
+  {
+   "id": "I581",
+   "date": "2026-12-24",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Hyosung Americas (ATM maker)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Finance & crypto",
+   "attack_type": "Disruptive outage",
+   "vector": "Software vulnerability",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Texas-based ATM and cash-management supplier, which serves most of the largest US banks, said a cybersecurity incident on 24 Dec affected a limited number of ATMs. In a 28 Dec update it said the threat was contained and the underlying vulnerability fixed, without saying whether data was taken.",
+   "source": "Hyosung Americas statement (Business Wire)",
+   "source_url": "https://www.morningstar.com/news/business-wire/20261228478120/hyosung-americas-provides-update-on-recent-cybersecurity-incident"
+  },
+  {
+   "id": "I582",
+   "date": "2026-12-15",
+   "month": "2026-12",
+   "approx_date": true,
+   "victim": "Freshworks (Freshdesk production databases)",
+   "country": "United States",
+   "region": "North America",
+   "sector": "Technology",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Le Monde Informatique's 28 Dec roundup of Christmas-period attacks reported an intrusion into production databases of Freshworks' Freshdesk customer-support platform. No date, data types or number of affected customers were given.",
+   "source": "Le Monde Informatique",
+   "source_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-de-noel-les-acces-aux-si-et-les-prestataires-en-premiere-ligne"
   }
  ],
  "ransomware_monthly": [
