@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:05:27Z",
+ "updated": "2027-01-02T10:11:01Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -12139,6 +12139,27 @@
    "summary": "The Indian private-sector bank disclosed a cybersecurity incident on 27 Dec but gave few details; it said its operations were not affected. The scope and any data involved have not been disclosed.",
    "source": "TechCentral",
    "source_url": "https://techcentral.co.za/christmas-hack-roundup/289881/"
+  },
+  {
+   "id": "I580",
+   "date": "2026-12-30",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Landesamt für Vermessung und Geoinformation Sachsen-Anhalt (state surveying and geodata office)",
+   "country": "Germany",
+   "region": "Europe",
+   "sector": "Government",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "Saxony-Anhalt's digital ministry said on 30 Dec that attackers broke into three servers of the state surveying and geoinformation office over Christmas and pulled data, possibly including personal data; the Sachsen-Anhalt Viewer and land-value requests were offline, and the LKA and data protection commissioner were informed.",
+   "source": "Volksstimme (dpa)",
+   "source_url": "https://www.volksstimme.de/panorama/cyberangriff-auf-landesvermessungsamt-4381937"
   }
  ],
  "ransomware_monthly": [
@@ -12239,7 +12260,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "2 Jan 2027 (midday AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "2 Jan 2027 (evening AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
