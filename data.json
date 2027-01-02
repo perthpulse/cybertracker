@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:07:01Z",
+ "updated": "2027-01-02T01:11:44Z",
  "about": "Cyber Incident Tracker data: a rolling 12 months of incidents compiled from public reporting (older incidents are removed); severity is an analyst rating. Ransomware figures from Comparitech monthly roundups.",
  "incidents": [
   {
@@ -12139,6 +12139,27 @@
    "summary": "After a new intrusion into the Interior Ministry agency that issues passports, ID cards and driving licences, its second this year, the interior minister suspended online driving-licence applications on 30 Dec; the impact of the intrusion has not been disclosed.",
    "source": "The Record",
    "source_url": "https://therecord.media/france-cyberattacks-website-offline"
+  },
+  {
+   "id": "I579",
+   "date": "2026-12-27",
+   "month": "2026-12",
+   "approx_date": false,
+   "victim": "Axis Bank",
+   "country": "India",
+   "region": "Asia-Pacific",
+   "sector": "Finance & crypto",
+   "attack_type": "Data theft / breach",
+   "vector": "Undisclosed",
+   "severity": "Medium",
+   "records_m": null,
+   "loss_usd_m": null,
+   "actor": "Unknown",
+   "actor_category": "Unattributed",
+   "state_nexus": "None",
+   "summary": "The Indian private-sector bank disclosed a cybersecurity incident on 27 Dec but gave few details; it said its operations were not affected. The scope and any data involved have not been disclosed.",
+   "source": "TechCentral",
+   "source_url": "https://techcentral.co.za/christmas-hack-roundup/289881/"
   }
  ],
  "ransomware_monthly": [
@@ -12239,7 +12260,7 @@
  "meta": [
   {
    "label": "Compiled",
-   "value": "2 Jan 2027 (early morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
+   "value": "2 Jan 2027 (morning AWST), by Claude from public reporting (TechCrunch, Stingrai incident timeline, CM Alliance monthly roundups, BleepingComputer, Comparitech, The Nightly and news reports)."
   },
   {
    "label": "Severity",
